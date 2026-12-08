@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.resources.Identifier;
@@ -21,7 +22,7 @@ import static net.penumbra.enderscape.manager.StructureMusicManager.playerTimers
 @Environment(EnvType.CLIENT)
 public class ServerStructureMusicDebugEntry implements DebugScreenEntry {
 
-    private static final Identifier GROUP = Enderscape.id("structure_music");
+    private static final DebugGroup GROUP = DebugGroup.Builder.titled("Enderscape / Structure Music").build();
 
     @Override
     public void display(DebugScreenDisplayer displayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk chunk) {

@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.bulb_flower.break",
+  "fall_sound": "enderscape:block.bulb_flower.fall",
+  "hit_sound": "enderscape:block.bulb_flower.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.bulb_flower.place",
+  "step_sound": "enderscape:block.bulb_flower.step"
+}

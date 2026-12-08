@@ -2,8 +2,8 @@ package net.penumbra.enderscape.manager;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +33,7 @@ public class ClientsideDashJumpManager {
         int top = minecraft.getWindow().getGuiScaledHeight() - 24 - 5;
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 JUMP_BAR_BACKGROUND_SPRITE,
                 left,
                 top,
@@ -43,7 +43,7 @@ public class ClientsideDashJumpManager {
 
         if (player.getCooldowns().isOnCooldown(useItem) || !DashJumpManager.hasFoodOrIsCreative(player)) {
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     JUMP_BAR_COOLDOWN_SPRITE,
                     left,
                     top,
@@ -60,7 +60,7 @@ public class ClientsideDashJumpManager {
 
             if (progress > 0) {
                 graphics.blitSprite(
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         JUMP_BAR_PROGRESS_SPRITE,
                         182,
                         5,

@@ -7,7 +7,7 @@ import cc.cassian.rrv.client.recipe.ClientRecipeManager;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import cc.cassian.rrv.common.recipe.rendering.AnimationTicker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.penumbra.enderscape.Enderscape;
 import net.penumbra.enderscape.item.component.RubbleShieldVariant;
@@ -45,6 +45,6 @@ public class EnderscapeRRV implements ReliableRecipeViewerClientPlugin {
     }
 
     public static void drawRecipeArrow(GuiGraphicsExtractor guiGraphics, AnimationTicker ticker, int x, int y) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, RECIPE_ARROW_FILLED, 22, 16, 0, 0, x, y, (int) (ticker.getProgress() * 22), 16);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, RECIPE_ARROW_FILLED, 22, 16, 0, 0, x, y, (int) (ticker.getProgress() * 22), 16);
     }
 }

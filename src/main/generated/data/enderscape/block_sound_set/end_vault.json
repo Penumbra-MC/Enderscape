@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.end_vault.break",
+  "fall_sound": "enderscape:block.end_vault.fall",
+  "hit_sound": "enderscape:block.end_vault.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.end_vault.place",
+  "step_sound": "enderscape:block.end_vault.step"
+}

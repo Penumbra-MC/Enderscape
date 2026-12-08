@@ -1,0 +1,9 @@
+{
+  "break_sound": "enderscape:block.celestial_cap.break",
+  "fall_sound": "enderscape:block.celestial_cap.fall",
+  "hit_sound": "enderscape:block.celestial_cap.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.celestial_cap.place",
+  "step_sound": "enderscape:block.celestial_cap.step",
+  "volume": 0.8
+}

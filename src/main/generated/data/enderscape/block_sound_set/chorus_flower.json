@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.chorus_flower.break",
+  "fall_sound": "enderscape:block.chorus_flower.fall",
+  "hit_sound": "enderscape:block.chorus_flower.hit",
+  "pitch": 1.15,
+  "place_sound": "enderscape:block.chorus_flower.place",
+  "step_sound": "enderscape:block.chorus_flower.step"
+}

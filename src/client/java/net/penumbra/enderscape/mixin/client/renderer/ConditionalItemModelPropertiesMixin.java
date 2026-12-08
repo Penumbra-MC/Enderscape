@@ -1,8 +1,12 @@
 package net.penumbra.enderscape.mixin.client.renderer;
 
+import com.mojang.serialization.MapCodec;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.penumbra.enderscape.Enderscape;
 import net.penumbra.enderscape.renderer.item.EnabledItemModelProperty;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ConditionalItemModelPropertiesMixin  {
 
     @Inject(method = "bootstrap", at = @At(value = "TAIL"))
-    private static void Enderscape$bootstrap(CallbackInfo info) {
-        ConditionalItemModelProperties.ID_MAPPER.put(Enderscape.id("enabled"), EnabledItemModelProperty.MAP_CODEC);
+    private static void Enderscape$bootstrap(WritableRegistry<MapCodec<? extends ConditionalItemModelProperty>> registry, CallbackInfo ci) {
+        Registry.register(registry, Enderscape.id("enabled"), EnabledItemModelProperty.MAP_CODEC);
     }
 }

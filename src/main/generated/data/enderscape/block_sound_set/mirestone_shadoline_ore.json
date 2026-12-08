@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.mirestone_shadoline_ore.break",
+  "fall_sound": "enderscape:block.mirestone_shadoline_ore.fall",
+  "hit_sound": "enderscape:block.mirestone_shadoline_ore.hit",
+  "place_sound": "enderscape:block.mirestone_shadoline_ore.place",
+  "step_sound": "enderscape:block.mirestone_shadoline_ore.step"
+}

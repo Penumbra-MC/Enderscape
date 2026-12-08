@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.EntityBlock;
+import net.penumbra.enderscape.block.dispenser.EnderscapeDispenseBehaviorTypes;
 import net.penumbra.enderscape.config.EnderscapeConfig;
 import net.penumbra.enderscape.manager.StructureMusicManager;
 import net.penumbra.enderscape.registry.EnderscapeIntegration;
@@ -78,6 +79,7 @@ public class Enderscape implements ModInitializer {
                 EnderscapeConfig.class,
                 EnderscapeRegistries.class,
                 EnderscapeEnvironmentAttributes.class,
+                EnderscapeDispenseBehaviorTypes.class,
                 EnderscapeItems.class,
                 EnderscapeBlocks.class,
                 EnderscapeFluids.class,

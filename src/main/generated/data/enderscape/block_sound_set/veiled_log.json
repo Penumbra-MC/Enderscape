@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.veiled_log.break",
+  "fall_sound": "enderscape:block.veiled_log.fall",
+  "hit_sound": "enderscape:block.veiled_log.hit",
+  "pitch": 1.1,
+  "place_sound": "enderscape:block.veiled_log.place",
+  "step_sound": "enderscape:block.veiled_log.step"
+}

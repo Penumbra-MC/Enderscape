@@ -12,8 +12,7 @@ import net.penumbra.enderscape.references.EnderscapeFluidIds;
 
 public class EnderscapeFluids {
 
-    public static final FlowingFluid FLOWING_VOID_LACHRYMA = register(EnderscapeFluidIds.FLOWING_VOID_LACHRYMA, new VoidLachrymaFluid.Flowing());
-    public static final FlowingFluid VOID_LACHRYMA = register(EnderscapeFluidIds.VOID_LACHRYMA, new VoidLachrymaFluid.Source());
+    public static final FlowingFluid VOID_LACHRYMA = register(EnderscapeFluidIds.VOID_LACHRYMA, new VoidLachrymaFluid());
 
     public static final CauldronInteraction.Dispatcher VOID_LACHRYMA_CAULDRON_INTERACTION = CauldronInteractions.newDispatcher("enderscape_void_lachryma");
 

@@ -8,11 +8,15 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.penumbra.enderscape.gui.tooltip.FueledToolTooltip;
 import net.penumbra.enderscape.item.tooltip.FueledToolComponent;
@@ -47,7 +51,7 @@ public class EnderscapeClient implements ClientModInitializer {
         Reflection.initialize(
                 EnderscapeClientNetworking.class,
                 EnderscapeDebugScreenEntries.class,
-                EnderscapeRenderPipelines.class,
+                //EnderscapeRenderPipelines.class,
                 EnderscapeParticleProviders.class,
                 EnderscapeModelLayers.class,
                 EnderscapeEntityRenderers.class,
@@ -55,15 +59,14 @@ public class EnderscapeClient implements ClientModInitializer {
                 EnderscapeHudElements.class
         );
 
-        BlockEntityRenderers.register(EnderscapeBlockEntities.MAGNIA_SPROUT, MagniaSproutRenderer::new);
-        BlockEntityRenderers.register(EnderscapeBlockEntities.END_HAVEN_CORE, EndHavenCoreRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EnderscapeBlockEntities.MAGNIA_SPROUT, MagniaSproutRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EnderscapeBlockEntities.END_HAVEN_CORE, EndHavenCoreRenderer::new);
 
         ClientTooltipComponentCallback.EVENT.register((component) -> component instanceof FueledToolComponent(ItemStack stack) ? new FueledToolTooltip(stack) : null);
         ItemTooltipCallback.EVENT.register(ClientsideLodestoneTeleportationManager::appendTooltip);
 
         FluidRenderingRegistry.register(
                 EnderscapeFluids.VOID_LACHRYMA,
-                EnderscapeFluids.FLOWING_VOID_LACHRYMA,
                 new FluidModel.Unbaked(
                         new Material(Enderscape.id("block/void_lachryma_still")),
                         new Material(Enderscape.id("block/void_lachryma_flow")),

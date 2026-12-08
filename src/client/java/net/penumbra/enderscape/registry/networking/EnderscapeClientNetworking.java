@@ -117,7 +117,7 @@ public class EnderscapeClientNetworking {
                     }
                 }
 
-                float range = (Mth.clamp((float) (nebulite.getY() - mob.getY()), -8.0F, 0.0F) / 20) + (Mth.nextFloat(level.getRandom(), 0.9F, 1.1F));
+                float range = (Math.clamp((float) (nebulite.getY() - mob.getY()), -8.0F, 0.0F) / 20) + (Mth.nextFloat(level.getRandom(), 0.9F, 1.1F));
 
                 level.playLocalSound(nebulite.getX(), nebulite.getY(), nebulite.getZ(), sound, SoundSource.BLOCKS, range, range, false);
             }
@@ -127,7 +127,7 @@ public class EnderscapeClientNetworking {
     private static void receiveRubbleShieldCooldownSoundPayload(ClientboundRubbleShieldCooldownSoundPayload payload, ClientPlayNetworking.Context context) {
         Minecraft minecraft = context.client();
         minecraft.execute(() -> {
-            if (minecraft.player != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(EnderscapeUiSounds.RUBBLE_SHIELD_COOLDOWN_OVER, 1));
+            if (minecraft.player != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(EnderscapeUiSounds.RUBBLE_SHIELD_COOLDOWN_OVER));
         });
     }
 

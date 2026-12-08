@@ -17,14 +17,14 @@ public class LodestoneTeleportationScreenEffect extends EnderscapeHudElement {
     private float alpha = 0, previousAlpha = 0;
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker tracker) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (minecraft.player == null || minecraft.gui.hud.isHidden() || minecraft.player.isSpectator() || variables.lodestoneTeleportationTicks <= 0 || config.mirrorScreenEffectIntensity <= 0) {
             return;
         }
         
         graphics.pose().pushMatrix();
 
-        float partialTicks = tracker.getGameTimeDeltaPartialTick(false);
+        float partialTicks = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         float lerpedAlpha = Mth.lerp(partialTicks, previousAlpha, alpha);
 
         variables.lodestoneTeleportationOverlayTexture.ifPresent((texture) -> graphics.blit(EnderscapeRenderPipelines.ALPHA_BASED_OVERLAY, texture, 0, 0, 0, 0, graphics.guiWidth(), graphics.guiHeight(), 64, 64, 64, 64, ARGB.white(lerpedAlpha)));
@@ -50,7 +50,7 @@ public class LodestoneTeleportationScreenEffect extends EnderscapeHudElement {
             lightIntensity = Math.max(0.3F, ClientsideLightUtil.lightBrightnessAt(level, entity.blockPosition()));
         }
 
-        alpha = Mth.clamp((ticks / 40.0F) * (config.mirrorScreenEffectIntensity / 100.0F) * lightIntensity, 0.0F, 1.0F);
+        alpha = Math.clamp((ticks / 40.0F) * (config.mirrorScreenEffectIntensity / 100.0F) * lightIntensity, 0.0F, 1.0F);
     }
 
     @Override

@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.blinklamp.break",
+  "fall_sound": "enderscape:block.blinklamp.fall",
+  "hit_sound": "enderscape:block.blinklamp.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.blinklamp.place",
+  "step_sound": "enderscape:block.blinklamp.step"
+}

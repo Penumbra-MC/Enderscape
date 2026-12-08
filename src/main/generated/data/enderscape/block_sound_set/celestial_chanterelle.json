@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.celestial_chanterelle.break",
+  "fall_sound": "enderscape:block.celestial_chanterelle.fall",
+  "hit_sound": "enderscape:block.celestial_chanterelle.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.celestial_chanterelle.place",
+  "step_sound": "enderscape:block.celestial_chanterelle.step"
+}

@@ -50,7 +50,7 @@ public class EndFlashParameters {
         float intensity;
 
         float time = (float) (remainder - offset) / duration;
-        time = Mth.clamp(time, 0.0F, 1.0F);
+        time = Math.clamp(time, 0.0F, 1.0F);
 
         if (time < attack) {
             intensity = time / attack;
@@ -62,7 +62,7 @@ public class EndFlashParameters {
             intensity = (float) Math.exp(-5.0 * progress);
         }
 
-        return Mth.clamp(intensity, 0.0F, 1.0F);
+        return Math.clamp(intensity, 0.0F, 1.0F);
     }
 
     public static float skyboxBrightness() {

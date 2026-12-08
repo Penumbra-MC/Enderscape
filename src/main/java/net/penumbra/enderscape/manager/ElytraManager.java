@@ -159,7 +159,7 @@ public class ElytraManager {
             float severity = (float) (difference * 10.0 - 3.0);
 
             Vec3 pos = entity.position();
-            int count = (int) (Mth.clamp(entity.getDeltaMovement().lengthSqr() * 40, 5, 100) + (entity.fallDistance + severity) * 5);
+            int count = (int) (Math.clamp(entity.getDeltaMovement().lengthSqr() * 40, 5, 100) + (entity.fallDistance + severity) * 5);
 
             server.sendParticles(ParticleTypes.POOF, pos.x, pos.y + 0.2, pos.z, count, 0, 0, 0, 0.3);
             server.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y + 0.2, pos.z, 1, 0, 0, 0, 0.3);

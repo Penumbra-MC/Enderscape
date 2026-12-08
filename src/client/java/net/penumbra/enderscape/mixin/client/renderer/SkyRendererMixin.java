@@ -1,9 +1,7 @@
 package net.penumbra.enderscape.mixin.client.renderer;
 
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -18,7 +16,6 @@ import net.penumbra.enderscape.Enderscape;
 import net.penumbra.enderscape.config.EnderscapeConfig;
 import net.penumbra.enderscape.renderer.level.EnderscapeSkybox;
 import net.penumbra.enderscape.renderer.value.EndFlashParameters;
-import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -45,7 +42,7 @@ public abstract class SkyRendererMixin {
     }
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void Enderscape$init(TextureManager textureManager, AtlasManager atlasManager, RenderTarget renderTarget, CallbackInfo ci) {
+    private void Enderscape$init(TextureManager textureManager, AtlasManager atlasManager, CallbackInfo ci) {
         enderscape$flashBuffer = buildCelestialQuad("Enderscape flash quad", atlasManager.getAtlasOrThrow(AtlasIds.CELESTIALS).getSprite(ENDERSCAPE_END_FLASH));
         enderscape$skybox = new EnderscapeSkybox();
     }

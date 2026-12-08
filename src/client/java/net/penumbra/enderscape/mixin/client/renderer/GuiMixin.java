@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
@@ -59,7 +58,7 @@ public abstract class GuiMixin {
         }
     }
 
-    @ModifyArgs(method = "extractVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 0))
+    @ModifyArgs(method = "extractVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 0))
     private void Enderscape$copyVehicleHeartPoints(Args args) {
         if (args.get(1).equals(HEART_VEHICLE_CONTAINER_SPRITE)) {
             variables.vehicleHearts.add(
@@ -72,14 +71,14 @@ public abstract class GuiMixin {
     }
 
     @Inject(
-            method = "extractPlayerHealth",
+            method = "tickPlayerHealth",
             at = @At(
                     value = "FIELD",
                     target = "Lnet/minecraft/client/gui/Hud;lastHealth:I",
                     opcode = Opcodes.PUTFIELD
             )
     )
-    private void Enderscape$setLastVoidHealth(GuiGraphicsExtractor graphics, CallbackInfo info) {
+    private void Enderscape$setLastVoidHealth(CallbackInfo ci) {
         Player player = getCameraPlayer();
 
         if (player != null) {
@@ -132,12 +131,12 @@ public abstract class GuiMixin {
             method = "extractHotbarAndDecorations",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
             )
     )
-    public void Enderscape$stopRenderingBarBackground(ContextualBar instance, GuiGraphicsExtractor graphics, DeltaTracker tracker, Operation<Void> original) {
+    public void Enderscape$stopRenderingBarBackground(ContextualBar instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (ClientsideDashJumpManager.skipRenderingDashJumpBar()) {
-            original.call(instance, graphics, tracker);
+            original.call(instance, graphics);
         } else {
             ClientsideDashJumpManager.extractDashJumpChargeBar(graphics);
         }
@@ -147,12 +146,12 @@ public abstract class GuiMixin {
             method = "extractHotbarAndDecorations",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
             )
     )
-    public void Enderscape$stopRenderingBar(ContextualBar instance, GuiGraphicsExtractor graphics, DeltaTracker tracker, Operation<Void> original) {
+    public void Enderscape$stopRenderingBar(ContextualBar instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (ClientsideDashJumpManager.skipRenderingDashJumpBar()) {
-            original.call(instance, graphics, tracker);
+            original.call(instance, graphics);
         }
     }
 }

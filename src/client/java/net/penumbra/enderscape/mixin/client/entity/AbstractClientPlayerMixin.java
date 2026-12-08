@@ -48,7 +48,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
                 if (isRemoved() || (Enderscape$elytraFlightTime > 20 && !isFallFlying())) return fovModifier;
 
                 float speed = (float) getDeltaMovement().lengthSqr();
-                float factor = Mth.clamp(speed / 20, 0, 1.5F) * getIntensity(config.elytraFovEffectIntensity);
+                float factor = Math.clamp(speed / 20, 0, 1.5F) * getIntensity(config.elytraFovEffectIntensity);
 
                 if (Enderscape$elytraFlightTime < 20) {
                     return fovModifier;
@@ -74,7 +74,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
                 if (isRemoved()) return fovModifier;
 
                 float speed = (float) getDeltaMovement().lengthSqr();
-                float factor = Mth.clamp(speed / 20, 0, 1.5F) * getIntensity(config.rubbleShieldFovEffectIntensity);
+                float factor = Math.clamp(speed / 20, 0, 1.5F) * getIntensity(config.rubbleShieldFovEffectIntensity);
 
                 fovModifier = 1.0F + factor;
             }
@@ -85,7 +85,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
 
     @ModifyReturnValue(method = "getFieldOfViewModifier", at = @At("RETURN"))
     private float getFieldOfViewModifier(float original) {
-        return original * Mth.clamp(
+        return original * Math.clamp(
                 Math.max(
                         Enderscape$getElytraFovModifier(),
                         Enderscape$getDashJumpFovModifier()

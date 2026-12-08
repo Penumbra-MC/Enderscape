@@ -36,8 +36,8 @@ public class DriftJellyBlock extends HalfTransparentBlock {
         double x = vel.x();
         double z = vel.z();
 
-        x = Mth.clamp(x * 2, -23, 23);
-        z = Mth.clamp(z * 2, -23, 23);
+        x = Math.clamp(x * 2, -23, 23);
+        z = Math.clamp(z * 2, -23, 23);
 
         double height = 1.25;
         if (entity instanceof LivingEntity mob && mob.isFallFlying()) height += 0.2;

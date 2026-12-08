@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.veradite.break",
+  "fall_sound": "enderscape:block.veradite.fall",
+  "hit_sound": "enderscape:block.veradite.hit",
+  "place_sound": "enderscape:block.veradite.place",
+  "step_sound": "enderscape:block.veradite.step"
+}

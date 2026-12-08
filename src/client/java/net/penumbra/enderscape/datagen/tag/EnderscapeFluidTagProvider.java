@@ -17,6 +17,6 @@ public class EnderscapeFluidTagProvider extends FabricTagsProvider.FluidTagsProv
 
     @Override
     protected void addTags(HolderLookup.Provider lookup) {
-        tag(VOID_LACHRYMA).add(EnderscapeFluidIds.VOID_LACHRYMA, EnderscapeFluidIds.FLOWING_VOID_LACHRYMA);
+        tag(VOID_LACHRYMA).add(EnderscapeFluidIds.VOID_LACHRYMA);
     }
 }

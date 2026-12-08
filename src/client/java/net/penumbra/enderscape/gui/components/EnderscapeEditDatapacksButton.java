@@ -1,9 +1,9 @@
 package net.penumbra.enderscape.gui.components;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.penumbra.enderscape.Enderscape;
@@ -16,15 +16,15 @@ public class EnderscapeEditDatapacksButton extends Button.Plain {
     }
 
     @Override
-    protected void extractContents(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    protected void extractContents(final GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
 
         int size = 12;
         int halfSize = size / 2;
         int height = (getY() + ((getHeight() - size) / 2));
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 Enderscape.id("widgets/edit_datapacks"),
                 getX() + halfSize,
                 height,
@@ -34,7 +34,7 @@ public class EnderscapeEditDatapacksButton extends Button.Plain {
         );
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 Enderscape.id("widgets/edit_datapacks"),
                 getX() + getWidth() - (size + halfSize),
                 height,

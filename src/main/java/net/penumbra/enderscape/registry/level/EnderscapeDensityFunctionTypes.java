@@ -52,7 +52,7 @@ public class EnderscapeDensityFunctionTypes {
 
         @Override
         public @Axes int domainAxes() {
-            return ALL_AXES;
+            return DensityFunction.AXIS_X | DensityFunction.AXIS_Z;
         }
 
         @Override

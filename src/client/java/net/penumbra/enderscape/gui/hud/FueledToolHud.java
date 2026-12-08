@@ -4,8 +4,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -43,12 +43,12 @@ public class FueledToolHud extends EnderscapeHudElement {
     private int cost;
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker tracker) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!config.nebuliteToolHudEnabled || minecraft.player == null || minecraft.gui.hud.isHidden() || !minecraft.options.getCameraType().isFirstPerson() || minecraft.player.isSpectator()) {
             return;
         }
 
-        float partialTicks = tracker.getGameTimeDeltaPartialTick(false);
+        float partialTicks = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         float offset = Mth.lerp(partialTicks, previousHeightOffset, heightOffset);
         float total = Mth.lerp(partialTicks, previousTotalAlpha, totalAlpha);
 
@@ -59,7 +59,7 @@ public class FueledToolHud extends EnderscapeHudElement {
         int verticalOffset = config.nebuliteToolHudOffset;
         graphics.pose().translate(0.0F, verticalOffset < 0 ? -offset : offset);
 
-        float opacity = Mth.clamp(total * ((float) (config.nebuliteToolHudOpacity)) / 100.0F, 0.0F, 1.0F);
+        float opacity = Math.clamp(total * ((float) (config.nebuliteToolHudOpacity)) / 100.0F, 0.0F, 1.0F);
 
         int x = graphics.guiWidth() / 2 - (((11 * maxFuel) + 1) / 2);
         int y = graphics.guiHeight() / 2 - verticalOffset;
@@ -85,14 +85,14 @@ public class FueledToolHud extends EnderscapeHudElement {
             int index = (i == 0) ? 0 : (i == maxFuel - 1) ? 2 : 1;
             int width = (i == maxFuel - 1) ? 12 : 11;
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FuelDisplay.segmentOf(isFueled ? fueledSegments : emptySegments, index), rx, y, width, 5, ARGB.white(opacity));
+            graphics.blitSprite(GuiPipeline.TEXTURED, FuelDisplay.segmentOf(isFueled ? fueledSegments : emptySegments, index), rx, y, width, 5, ARGB.white(opacity));
         }
 
         costOverlayPosition = lastFueled;
     }
 
     private void renderTransdimensionalOutline(GuiGraphicsExtractor graphics, int x, int y, float opacity) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, outlineOverlay, x - 6, y - 6, (maxFuel * 11) + 13, 5 + 12, ARGB.white(opacity));
+        graphics.blitSprite(GuiPipeline.TEXTURED, outlineOverlay, x - 6, y - 6, (maxFuel * 11) + 13, 5 + 12, ARGB.white(opacity));
     }
 
     private void renderInvalidOverlay(GuiGraphicsExtractor graphics, int x, int y, float opacity) {
@@ -104,14 +104,14 @@ public class FueledToolHud extends EnderscapeHudElement {
             int index = (i == 0) ? 0 : (i == maxFuel - 1) ? 2 : 1;
             int width = (i == maxFuel - 1) ? 12 : 11;
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FuelDisplay.segmentOf(invalidSegments, index), rx, y, width, 5, ARGB.white(opacity));
+            graphics.blitSprite(GuiPipeline.TEXTURED, FuelDisplay.segmentOf(invalidSegments, index), rx, y, width, 5, ARGB.white(opacity));
         }
     }
 
     private void renderCostOverlay(GuiGraphicsExtractor graphics, int y, float opacity) {
         if (opacity > 0 && costOverlayPosition >= 0 && fuel >= cost) {
             for (int i = 0; i < cost; i++) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, costOverlay, costOverlayPosition - (i * 11), y, 11, 5, ARGB.white(opacity));
+                graphics.blitSprite(GuiPipeline.TEXTURED, costOverlay, costOverlayPosition - (i * 11), y, 11, 5, ARGB.white(opacity));
             }
         }
     }
@@ -166,9 +166,9 @@ public class FueledToolHud extends EnderscapeHudElement {
             heightOffset = Mth.lerp(0.5F, heightOffset, 0);
         }
 
-        invalidAlpha = Mth.lerp(0.35F, invalidAlpha, (displayUI && displayOutline) ? Mth.clamp((Mth.sin(invalidDisplayTicks * 0.4F) * 0.5F) + 0.5F, 0.65F, 1) : 0);
-        costAlpha = Mth.lerp(0.35F, costAlpha, (displayUI && !displayOutline) ? Mth.clamp((Mth.sin(costDisplayTicks * 0.25F) * 0.2F) + 0.5F, 0.75F, 1) : 0);
-        transdimensionalAlpha = Mth.lerp(0.35F, transdimensionalAlpha, (displayUI && displayTransdimensional) ? Mth.clamp((Mth.sin(transdimensionalDisplayTicks * 0.1F) * 0.5F) + 0.5F, 0.4F, 1) : 0);
+        invalidAlpha = Mth.lerp(0.35F, invalidAlpha, (displayUI && displayOutline) ? Math.clamp((Mth.sin(invalidDisplayTicks * 0.4F) * 0.5F) + 0.5F, 0.65F, 1) : 0);
+        costAlpha = Mth.lerp(0.35F, costAlpha, (displayUI && !displayOutline) ? Math.clamp((Mth.sin(costDisplayTicks * 0.25F) * 0.2F) + 0.5F, 0.75F, 1) : 0);
+        transdimensionalAlpha = Mth.lerp(0.35F, transdimensionalAlpha, (displayUI && displayTransdimensional) ? Math.clamp((Mth.sin(transdimensionalDisplayTicks * 0.1F) * 0.5F) + 0.5F, 0.4F, 1) : 0);
 
         invalidDisplayTicks = invalidAlpha > 0 ? invalidDisplayTicks + 1 : 0;
         costDisplayTicks = costAlpha > 0 ? costDisplayTicks + 1 : 0;

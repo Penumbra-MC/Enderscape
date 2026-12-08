@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.end_stone.break",
+  "fall_sound": "enderscape:block.end_stone.fall",
+  "hit_sound": "enderscape:block.end_stone.hit",
+  "pitch": 1.3,
+  "place_sound": "enderscape:block.end_stone.place",
+  "step_sound": "enderscape:block.end_stone.step"
+}

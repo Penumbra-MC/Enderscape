@@ -4,6 +4,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.penumbra.enderscape.Enderscape;
 
+import static net.penumbra.enderscape.Enderscape.id;
+
 public class EnderscapeItemSounds {
 
     public static final Holder.Reference<SoundEvent> DAGGER_ATTACK_CRIT = registerHolder("dagger.attack.crit");
@@ -46,6 +48,7 @@ public class EnderscapeItemSounds {
     public static final SoundEvent TRIDENT_WARP = register("trident.warp");
     public static final SoundEvent VOID_LACHRYMA_BUCKET_FILL = register("void_lachryma_bucket.fill");
     public static final SoundEvent VOID_LACHRYMA_BUCKET_EMPTY = register("void_lachryma_bucket.empty");
+    public static final Holder<SoundEvent> EMPTY = Holder.direct(SoundEvent.createFixedRangeEvent(id("empty"), 0));
 
     private static SoundEvent register(String name) {
         return Enderscape.registerSoundEvent("item." + name);

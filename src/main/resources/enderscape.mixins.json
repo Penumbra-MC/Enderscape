@@ -2,8 +2,12 @@
   "required": true,
   "package": "net.penumbra.enderscape.mixin",
   "compatibilityLevel": "JAVA_25",
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
   "mixins": [
     "AnvilMenuMixin",
+    "ClimateParameterListMixin",
     "RecipeCategoryMixin",
     "block.BlockBehaviourMixin",
     "block.BlockMixin",

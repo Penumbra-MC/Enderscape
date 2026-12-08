@@ -9,6 +9,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.penumbra.enderscape.registry.sound.EnderscapeItemSounds;
 
+import static net.penumbra.enderscape.Enderscape.id;
+
 public record FuelSounds(
         Holder<SoundEvent> addFuel,
         Holder<SoundEvent> fuelFull,
@@ -17,7 +19,7 @@ public record FuelSounds(
 
     private static final Holder<SoundEvent> DEFAULT_ADD_FUEL_SOUND = EnderscapeItemSounds.NEBULITE_TOOL_ADD_FUEL;
     private static final Holder<SoundEvent> DEFAULT_FUEL_FULL_SOUND = EnderscapeItemSounds.NEBULITE_TOOL_FUEL_FULL;
-    private static final Holder<SoundEvent> DEFAULT_USE_FUEL_SOUND = Holder.direct(SoundEvents.EMPTY);
+    private static final Holder<SoundEvent> DEFAULT_USE_FUEL_SOUND = EnderscapeItemSounds.EMPTY;
 
     public static final Codec<FuelSounds> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(

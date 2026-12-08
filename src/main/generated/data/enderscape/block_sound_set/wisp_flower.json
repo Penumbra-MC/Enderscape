@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.wisp_flower.break",
+  "fall_sound": "enderscape:block.wisp_flower.fall",
+  "hit_sound": "enderscape:block.wisp_flower.hit",
+  "place_sound": "enderscape:block.wisp_flower.place",
+  "step_sound": "enderscape:block.wisp_flower.step"
+}

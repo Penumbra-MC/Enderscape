@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.celestial_stem.break",
+  "fall_sound": "enderscape:block.celestial_stem.fall",
+  "hit_sound": "enderscape:block.celestial_stem.hit",
+  "place_sound": "enderscape:block.celestial_stem.place",
+  "step_sound": "enderscape:block.celestial_stem.step"
+}

@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.repulsive_magnia.break",
+  "fall_sound": "enderscape:block.repulsive_magnia.fall",
+  "hit_sound": "enderscape:block.repulsive_magnia.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.repulsive_magnia.place",
+  "step_sound": "enderscape:block.repulsive_magnia.step"
+}

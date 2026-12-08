@@ -113,7 +113,7 @@ public class ItemMixin {
     public void Enderscape$setNebuliteFuelBarWidth(ItemStack stack, CallbackInfoReturnable<Integer> info) {
         if (FueledTool.is(stack)) {
             Fraction fraction = Fraction.getFraction(FueledTool.currentFuel(stack), FueledTool.maxFuel(stack));
-            info.setReturnValue(Mth.clamp(Mth.mulAndTruncate(fraction, 13), 0, 13));
+            info.setReturnValue(Math.clamp(Mth.mulAndTruncate(fraction, 13), 0, 13));
         }
     }
 }

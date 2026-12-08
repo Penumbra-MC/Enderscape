@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.shulker.break",
+  "fall_sound": "enderscape:block.shulker.fall",
+  "hit_sound": "enderscape:block.shulker.hit",
+  "pitch": 1.3,
+  "place_sound": "enderscape:block.shulker.place",
+  "step_sound": "enderscape:block.shulker.step"
+}

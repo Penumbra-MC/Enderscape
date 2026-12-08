@@ -172,7 +172,7 @@ public class MagniaSproutBlock extends DirectionalVegetationBlock implements Has
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        if (state.getValue(WATERLOGGED)) return Fluids.WATER.getSource(false);
+        if (state.getValue(WATERLOGGED)) return Fluids.WATER.getSource();
         return super.getFluidState(state);
     }
 

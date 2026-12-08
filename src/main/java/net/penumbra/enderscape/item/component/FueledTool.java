@@ -25,6 +25,7 @@ import net.penumbra.enderscape.item.component.value.FuelHud;
 import net.penumbra.enderscape.item.component.value.FuelSounds;
 import net.penumbra.enderscape.item.component.value.FuelTooltip;
 import net.penumbra.enderscape.registry.component.EnderscapeDataComponents;
+import net.penumbra.enderscape.registry.sound.EnderscapeItemSounds;
 import net.penumbra.enderscape.registry.tag.EnderscapeItemTags;
 
 import static net.penumbra.enderscape.registry.component.EnderscapeDataComponents.CURRENT_FUEL;
@@ -85,7 +86,7 @@ public record FueledTool(
 
     public static void setFuel(ItemStack stack, int value) {
         if (FueledTool.is(stack)) {
-            stack.set(CURRENT_FUEL, Mth.clamp(value, 0, FueledTool.get(stack).maximumFuel()));
+            stack.set(CURRENT_FUEL, Math.clamp(value, 0, FueledTool.get(stack).maximumFuel()));
         } else throw new IllegalStateException(stack.getItem() + " missing component of " + FUELED_TOOL);
     }
 
@@ -191,7 +192,7 @@ public record FueledTool(
                 LivingEntity user = context.user();
                 Holder<SoundEvent> useFuelSound = get(stack).sounds().useFuel();
 
-                if (useFuelSound.value() != SoundEvents.EMPTY && user != null) {
+                if (useFuelSound.value() != EnderscapeItemSounds.EMPTY.value() && user != null) {
                     context.level().playSound(null, user.getX(), user.getY(), user.getZ(), useFuelSound.value(), user.getSoundSource(), 1, 1);
                 }
 

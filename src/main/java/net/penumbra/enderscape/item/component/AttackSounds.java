@@ -8,6 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
+import net.penumbra.enderscape.registry.sound.EnderscapeItemSounds;
 
 import static net.penumbra.enderscape.registry.component.EnderscapeDataComponents.ATTACK_SOUNDS;
 
@@ -27,7 +28,7 @@ public record AttackSounds(
     private static final Holder<SoundEvent> DEFAULT_CRIT = Holder.direct(SoundEvents.PLAYER_ATTACK_CRIT);
     private static final Holder<SoundEvent> DEFAULT_KNOCKBACK = Holder.direct(SoundEvents.PLAYER_ATTACK_KNOCKBACK);
     private static final Holder<SoundEvent> DEFAULT_SWEEP = Holder.direct(SoundEvents.PLAYER_ATTACK_SWEEP);
-    private static final Holder<SoundEvent> DEFAULT_BACKSTAB = Holder.direct(SoundEvents.EMPTY);
+    private static final Holder<SoundEvent> DEFAULT_BACKSTAB = EnderscapeItemSounds.EMPTY;
 
     public static final Codec<AttackSounds> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(

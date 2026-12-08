@@ -1,8 +1,9 @@
 package net.penumbra.enderscape.registry.server;
 
 import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.serialization.Codec;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -18,7 +19,7 @@ public class EnderscapeGameRules {
 
     private static GameRule<Boolean> registerBoolean(final String id, final GameRuleCategory category, final boolean defaultValue) {
         return register(
-                id, category, GameRuleType.BOOL, BoolArgumentType.bool(), Codec.BOOL, defaultValue, FeatureFlagSet.of(), GameRuleTypeVisitor::visitBoolean, b -> b ? 1 : 0
+                id, category, GameRuleType.BOOL, BooleanArgument.bool(), Codec.BOOL, defaultValue, FeatureFlagSet.of(), GameRuleTypeVisitor::visitBoolean, b -> b ? 1 : 0
         );
     }
 
@@ -36,7 +37,7 @@ public class EnderscapeGameRules {
         return Registry.register(
                 BuiltInRegistries.GAME_RULE,
                 Enderscape.id(name),
-                new GameRule<>(category, typeHint, argumentType, visitorCaller, codec, commandResultFunction, defaultValue, requiredFeatures)
+                new GameRule<>(category, typeHint, (SerializableArgument.ContextFree<T>) SerializableArgument.unwrapOrThrow(argumentType), visitorCaller, codec, commandResultFunction, defaultValue, requiredFeatures)
         );
     }
 }

@@ -1,0 +1,9 @@
+{
+  "break_sound": "enderscape:block.shadoline.break",
+  "fall_sound": "enderscape:block.shadoline.fall",
+  "hit_sound": "enderscape:block.shadoline.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.shadoline.place",
+  "step_sound": "enderscape:block.shadoline.step",
+  "volume": 1.1
+}

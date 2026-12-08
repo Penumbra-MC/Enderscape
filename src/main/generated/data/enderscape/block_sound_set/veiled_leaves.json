@@ -1,0 +1,9 @@
+{
+  "break_sound": "enderscape:block.veiled_leaves.break",
+  "fall_sound": "enderscape:block.veiled_leaves.fall",
+  "hit_sound": "enderscape:block.veiled_leaves.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.veiled_leaves.place",
+  "step_sound": "enderscape:block.veiled_leaves.step",
+  "volume": 0.8
+}

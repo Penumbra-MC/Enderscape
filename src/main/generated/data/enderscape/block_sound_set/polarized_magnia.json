@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.polarized_magnia.break",
+  "fall_sound": "enderscape:block.polarized_magnia.fall",
+  "hit_sound": "enderscape:block.polarized_magnia.hit",
+  "place_sound": "enderscape:block.polarized_magnia.place",
+  "step_sound": "enderscape:block.polarized_magnia.step"
+}

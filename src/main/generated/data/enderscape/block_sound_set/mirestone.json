@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.mirestone.break",
+  "fall_sound": "enderscape:block.mirestone.fall",
+  "hit_sound": "enderscape:block.mirestone.hit",
+  "place_sound": "enderscape:block.mirestone.place",
+  "step_sound": "enderscape:block.mirestone.step"
+}

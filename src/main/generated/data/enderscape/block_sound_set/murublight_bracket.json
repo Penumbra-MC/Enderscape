@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.murublight_bracket.break",
+  "fall_sound": "enderscape:block.murublight_bracket.fall",
+  "hit_sound": "enderscape:block.murublight_bracket.hit",
+  "place_sound": "enderscape:block.murublight_bracket.place",
+  "step_sound": "enderscape:block.murublight_bracket.step"
+}

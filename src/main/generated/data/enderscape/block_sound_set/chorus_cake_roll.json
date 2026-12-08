@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.chorus_cake_roll.break",
+  "fall_sound": "enderscape:block.chorus_cake_roll.fall",
+  "hit_sound": "enderscape:block.chorus_cake_roll.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.chorus_cake_roll.place",
+  "step_sound": "enderscape:block.chorus_cake_roll.step"
+}

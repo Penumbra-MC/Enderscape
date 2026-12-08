@@ -1,44 +1,52 @@
 package net.penumbra.enderscape.registry.renderer;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderPassLayouts;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.penumbra.enderscape.Enderscape;
 
-import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED_SNIPPET;
 
 public class EnderscapeRenderPipelines {
 
-    public static final RenderPipeline IMPROVED_LIGHTMAP = RenderPipelines.register(
+    public static final RenderPipeline IMPROVED_LIGHTMAP = RenderPipelines.precompiled(
             RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
                     .withLocation(Enderscape.id("pipeline/improved_lightmap"))
-                    .withVertexShader("core/screenquad")
+                    .withVertexShader("core/screentriangle")
                     .withFragmentShader(Enderscape.id("enderscape/improved_lightmap"))
                     .withBindGroupLayout(BindGroupLayouts.LIGHTMAP_INFO)
                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
                     .withColorTargetState(ColorTargetState.DEFAULT)
-                    .build()
+                    .build(),
+            RenderPassLayouts.COLOR_ONLY
     );
 
-    public static final RenderPipeline MIDNIGHT_LIGHTMAP = RenderPipelines.register(
+    public static final RenderPipeline MIDNIGHT_LIGHTMAP = RenderPipelines.precompiled(
             RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
                     .withLocation(Enderscape.id("pipeline/midnight_lightmap"))
-                    .withVertexShader("core/screenquad")
+                    .withVertexShader("core/screentriangle")
                     .withFragmentShader(Enderscape.id("enderscape/midnight_lightmap"))
                     .withBindGroupLayout(BindGroupLayouts.LIGHTMAP_INFO)
                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
                     .withColorTargetState(ColorTargetState.DEFAULT)
-                    .build()
+                    .build(),
+            RenderPassLayouts.COLOR_ONLY
     );
 
-    public static final RenderPipeline ALPHA_BASED_OVERLAY = RenderPipelines.register(
-            RenderPipeline.builder(GUI_TEXTURED_SNIPPET)
+    public static final GuiPipeline ALPHA_BASED_OVERLAY = GuiPipeline.of(() -> RenderPipelines.precompiled(
+            RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                    .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                    .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
                     .withLocation(Enderscape.id("pipeline/alpha_based_overlay"))
                     .withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.SRC_ALPHA, BlendFactor.ONE_MINUS_CONSTANT_ALPHA)))
-                    .build()
-    );
-    public static final RenderPipeline NEBULAE_PIPELINE = RenderPipelines.register(
+                    .build(),
+            RenderPassLayouts.COLOR_ONLY
+    ));
+    public static final RenderPipeline NEBULAE_PIPELINE = RenderPipelines.precompiled(
             RenderPipeline.builder()
                     .withLocation(Enderscape.id("pipeline/nebulae"))
                     .withVertexShader("core/position_tex")
@@ -50,6 +58,6 @@ public class EnderscapeRenderPipelines {
                     .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
                     .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX)
                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .build()
+                    .build(), RenderPassLayouts.COLOR_ONLY
     );
 }

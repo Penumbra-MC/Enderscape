@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.wisp_growth.break",
+  "fall_sound": "enderscape:block.wisp_growth.fall",
+  "hit_sound": "enderscape:block.wisp_growth.hit",
+  "place_sound": "enderscape:block.wisp_growth.place",
+  "step_sound": "enderscape:block.wisp_growth.step"
+}

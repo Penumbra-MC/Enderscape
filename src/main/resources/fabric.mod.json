@@ -59,8 +59,8 @@
     }
   ],
   "depends": {
-    "minecraft": "~26.3-",
-    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.4-",
+    "fabricloader": ">=0.20.0",
     "fabric-api": ">=0.160.0",
     "lithostitched": ">=2.0.0-",
     "yet_another_config_lib_v3": ">=3.9.5"

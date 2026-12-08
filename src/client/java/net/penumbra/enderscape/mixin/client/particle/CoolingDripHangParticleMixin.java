@@ -3,6 +3,7 @@ package net.penumbra.enderscape.mixin.client.particle;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.DripParticle;
+import net.penumbra.enderscape.registry.block.EnderscapeFluids;
 import net.penumbra.enderscape.registry.tag.EnderscapeFluidTags;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -21,7 +22,7 @@ public abstract class CoolingDripHangParticleMixin {
 
     @Inject(method = "preMoveUpdate", at = @At("TAIL"))
     public void Enderscape$changeParticleColor(CallbackInfo info) {
-        if (particle.getType().is(EnderscapeFluidTags.VOID_LACHRYMA)) {
+        if (particle.getType() == EnderscapeFluids.VOID_LACHRYMA) {
             particle.setColor(
                     VOID_LACHRYMA_PARTICLE_COLOR.x(),
                     VOID_LACHRYMA_PARTICLE_COLOR.y(),

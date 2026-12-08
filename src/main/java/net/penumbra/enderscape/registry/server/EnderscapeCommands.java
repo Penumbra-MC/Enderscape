@@ -1,6 +1,7 @@
 package net.penumbra.enderscape.registry.server;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -47,7 +48,7 @@ public class EnderscapeCommands {
                 registries,
                 environment
         ) -> dispatcher.register(
-                Commands.literal("enderscape").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                Commands.literal("enderscape").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(GatewaysCommand.builder())
                         .then(KillEnderDragonCommand.builder())
                         .then(WarpCommands.RandomLocation.builder())

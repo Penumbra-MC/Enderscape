@@ -5,6 +5,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.player.LocalPlayer;
@@ -23,7 +24,7 @@ import java.util.Objects;
 public class PlayerSpeedDebugEntry implements DebugScreenEntry {
 
     private static final Minecraft CLIENT = Minecraft.getInstance();
-    private static final Identifier GROUP = Enderscape.id("player_speed");
+    private static final DebugGroup GROUP = DebugGroup.Builder.titled("Enderscape / Speed").build();
 
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("0.000");
 

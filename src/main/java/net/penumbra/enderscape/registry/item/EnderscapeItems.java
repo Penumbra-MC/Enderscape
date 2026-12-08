@@ -7,6 +7,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -36,6 +37,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.penumbra.enderscape.Enderscape;
+import net.penumbra.enderscape.block.dispenser.EnderscapeDispenseBehaviors;
 import net.penumbra.enderscape.item.HealingItem;
 import net.penumbra.enderscape.item.RustleBucketItem;
 import net.penumbra.enderscape.item.RustleSilkItem;
@@ -107,8 +109,8 @@ public class EnderscapeItems {
     public static final Item RUBBLEMITE_SPAWN_EGG = registerSpawnEgg(EnderscapeItemIds.RUBBLEMITE_SPAWN_EGG, EnderscapeEntities.RUBBLEMITE);
     public static final Item RUSTLE_SPAWN_EGG = registerSpawnEgg(EnderscapeItemIds.RUSTLE_SPAWN_EGG, EnderscapeEntities.RUSTLE);
 
-    public static final Item RUSTLE_BUCKET = registerItem(EnderscapeItemIds.RUSTLE_BUCKET, RustleBucketItem::new, new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY));
-    public static final Item VOID_LACHRYMA_BUCKET = registerItem(EnderscapeItemIds.VOID_LACHRYMA_BUCKET, properties -> new BucketItem(EnderscapeFluids.VOID_LACHRYMA, properties), new Item.Properties().craftRemainder(BUCKET).stacksTo(1));
+    public static final Item RUSTLE_BUCKET = registerItem(EnderscapeItemIds.RUSTLE_BUCKET, RustleBucketItem::new, new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+    public static final Item VOID_LACHRYMA_BUCKET = registerItem(EnderscapeItemIds.VOID_LACHRYMA_BUCKET, properties -> new BucketItem(EnderscapeFluids.VOID_LACHRYMA, properties), new Item.Properties().craftRemainder(BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 
     public static final Item VEILED_HANGING_SIGN_ITEM = registerItem(EnderscapeBlockItemIds.VEILED_HANGING_SIGN, properties -> new HangingSignItem(EnderscapeBlocks.VEILED_HANGING_SIGN, EnderscapeBlocks.VEILED_WALL_HANGING_SIGN, properties), new Properties().stacksTo(16).useBlockDescriptionPrefix());
     public static final Item VEILED_SIGN_ITEM = registerItem(EnderscapeBlockItemIds.VEILED_SIGN, properties -> new StandingAndWallBlockItem(EnderscapeBlocks.VEILED_SIGN, EnderscapeBlocks.VEILED_WALL_SIGN, Direction.DOWN, properties), new Properties().stacksTo(16).useBlockDescriptionPrefix());
@@ -308,6 +310,7 @@ public class EnderscapeItems {
             .component(EnderscapeDataComponents.FUELED_TOOL, FueledTool.simple(5))
             .enchantable(1)
             .rarity(Rarity.RARE)
+            .dispensed(EnderscapeDispenseBehaviors.MIRROR)
     );
 
     public static final Item CRESCENT_BANNER_PATTERN = registerItem(EnderscapeItemIds.CRESCENT_BANNER_PATTERN, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, context -> context.getOrThrow(EnderscapeBannerPatternTags.PATTERN_ITEM_CRESCENT)));
@@ -321,7 +324,7 @@ public class EnderscapeItems {
     public static final Item HEALING = registerItem(EnderscapeItemIds.HEALING, HealingItem::new, new Properties().useCooldown(0.25F));
 
     private static <T extends Mob> Item registerSpawnEgg(ResourceKey<Item> key, EntityType<T> type) {
-        return registerItem(key, SpawnEggItem::new, new Item.Properties().spawnEgg(type));
+        return registerItem(key, SpawnEggItem::new, new Item.Properties().spawns(type));
     }
 
     private static Item registerMusicDisc(ResourceKey<Item> id, ResourceKey<JukeboxSong> song, Rarity rarity) {

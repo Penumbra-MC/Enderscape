@@ -25,10 +25,10 @@ public class EnderscapeSoundEventTagProvider extends FabricTagsProvider<SoundEve
     @Override
     protected void addTags(HolderLookup.Provider lookup) {
         tag(AMBIENCE_REPLACEABLE_BY_ENDERSCAPE).add(
-                AMBIENT_CAVE.key(),
-                AMBIENT_WARPED_FOREST_ADDITIONS.key(),
-                AMBIENT_WARPED_FOREST_LOOP.key(),
-                AMBIENT_WARPED_FOREST_MOOD.key()
+                AMBIENT_CAVE.unwrapKey().orElseThrow(),
+                AMBIENT_WARPED_FOREST_ADDITIONS.unwrapKey().orElseThrow(),
+                AMBIENT_WARPED_FOREST_LOOP.unwrapKey().orElseThrow(),
+                AMBIENT_WARPED_FOREST_MOOD.unwrapKey().orElseThrow()
         );
 
         tag(STRUCTURE_MUSIC).add(

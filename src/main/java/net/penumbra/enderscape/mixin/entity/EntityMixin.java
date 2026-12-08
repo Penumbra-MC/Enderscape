@@ -73,17 +73,17 @@ public abstract class EntityMixin {
         return original;
     }
 
-    @ModifyArg(method = "playCombinationStepSounds", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"), index = 1)
+    @ModifyArg(method = "lambda$playCombinationStepSounds$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/core/Holder;FF)V"), index = 1)
     public float Enderscape$adjustCombinationStepSoundVolume(float original) {
         return Math.max(0, original * (float) EnderscapeAttributes.getStealthMultiplier(self));
     }
 
-    @ModifyArg(method = "playStepSound", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"), index = 1)
+    @ModifyArg(method = "lambda$playStepSound$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/core/Holder;FF)V"), index = 1)
     public float Enderscape$adjustStepSoundVolume(float original) {
         return Math.max(0, original * (float) EnderscapeAttributes.getStealthMultiplier(self));
     }
 
-    @ModifyArg(method = "playMuffledStepSound", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"), index = 1)
+    @ModifyArg(method = "lambda$playMuffledStepSound$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/core/Holder;FF)V"), index = 1)
     public float Enderscape$adjustMuffledStepSoundVolume(float original) {
         return Math.max(0, original * (float) EnderscapeAttributes.getStealthMultiplier(self));
     }

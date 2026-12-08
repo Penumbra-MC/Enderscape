@@ -1,5 +1,6 @@
 package net.penumbra.enderscape.block.fluid;
 
+import net.fabricmc.fabric.api.block.v1.fluid.FabricFluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -10,10 +11,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.InsideBlockEffectApplier;
-import net.minecraft.world.entity.InsideBlockEffectType;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -30,6 +28,7 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
+import net.penumbra.enderscape.references.EnderscapeItemIds;
 import net.penumbra.enderscape.registry.block.EnderscapeBlocks;
 import net.penumbra.enderscape.registry.block.EnderscapeFluids;
 import net.penumbra.enderscape.registry.item.EnderscapeItems;
@@ -49,21 +48,27 @@ import java.util.function.Function;
 import static net.minecraft.world.level.block.LiquidBlock.POSSIBLE_FLOW_DIRECTIONS;
 import static net.penumbra.enderscape.manager.VoidManager.*;
 
-public abstract class VoidLachrymaFluid extends FlowingFluid {
-
-    @Override
-    public Fluid getFlowing() {
-        return EnderscapeFluids.FLOWING_VOID_LACHRYMA;
+public class VoidLachrymaFluid extends FlowingFluid {
+    public VoidLachrymaFluid() {
+        super(Fluid.Properties.of()
+                .bucketItem(EnderscapeItemIds.VOID_LACHRYMA_BUCKET)
+                .drag(0.5f)
+                .soundEvent(EnderscapeItemSounds.VOID_LACHRYMA_BUCKET_FILL)
+                .itemEntityMovementMultiplier(0.98)
+        );
     }
 
     @Override
-    public Fluid getSource() {
-        return EnderscapeFluids.VOID_LACHRYMA;
+    public void onEntityFluidEnter(Entity entity) {
+        if (!entity.firstTick && !entity.isSpectator()) {
+            VoidLachrymaFluid.doSplashEffect(entity);
+        }
     }
 
     @Override
-    public Item getBucket() {
-        return EnderscapeItems.VOID_LACHRYMA_BUCKET;
+    public boolean handleEntityTravelInFluid(LivingEntity entity, Vec3 input, double baseGravity, boolean isFalling, double oldY) {
+        FabricFluid.travelLikeInLava(entity, this, input, baseGravity, isFalling, oldY);
+        return true;
     }
 
     @Override
@@ -132,11 +137,6 @@ public abstract class VoidLachrymaFluid extends FlowingFluid {
     }
 
     @Override
-    public boolean isSame(Fluid fluid) {
-        return fluid == EnderscapeFluids.VOID_LACHRYMA || fluid == EnderscapeFluids.FLOWING_VOID_LACHRYMA;
-    }
-
-    @Override
     protected int getSlopeFindDistance(LevelReader level) {
         return 4;
     }
@@ -169,7 +169,7 @@ public abstract class VoidLachrymaFluid extends FlowingFluid {
     }
 
     private static boolean liquidInteraction(Level level, BlockPos pos, FlowingFluid fluid, TagKey<Fluid> fluids, int levelEventId, Function<FluidState, Block> function) {
-        if (fluid.is(fluids)) {
+        if (fluid.builtInRegistryHolder().is(fluids)) {
             for (Direction direction : POSSIBLE_FLOW_DIRECTIONS) {
                 BlockPos neighbor = pos.relative(direction.getOpposite());
 
@@ -186,8 +186,8 @@ public abstract class VoidLachrymaFluid extends FlowingFluid {
     }
 
     @Override
-    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
-        return direction == Direction.DOWN && !isSame(fluid);
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
+        return direction == Direction.DOWN && !state.is(other.getType());
     }
 
     @Override
@@ -230,37 +230,5 @@ public abstract class VoidLachrymaFluid extends FlowingFluid {
         }
 
         entity.gameEvent(GameEvent.SPLASH);
-    }
-
-    public static class Flowing extends VoidLachrymaFluid {
-
-        @Override
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override
-        public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return false;
-        }
-    }
-
-    public static class Source extends VoidLachrymaFluid {
-
-        @Override
-        public int getAmount(FluidState state) {
-            return 8;
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return true;
-        }
     }
 }

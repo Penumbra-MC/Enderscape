@@ -1,9 +1,9 @@
 package net.penumbra.enderscape.commands;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.end.EnderDragonFight;
@@ -22,10 +22,10 @@ public final class GatewaysCommand {
                 ))
                 .then(Commands.argument(
                         "count",
-                        IntegerArgumentType.integer(1)
+                        IntegerArgument.integer(1)
                 ).executes(context -> execute(
                         context.getSource(),
-                        IntegerArgumentType.getInteger(context, "count")
+                        IntegerArgument.getInteger(context, "count")
                 )));
     }
 

@@ -1,6 +1,7 @@
 package net.penumbra.enderscape.entity.drifter;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -52,6 +53,8 @@ import net.penumbra.enderscape.registry.tag.EnderscapeEnchantmentTags;
 import net.penumbra.enderscape.registry.tag.EnderscapeItemTags;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 import static net.penumbra.enderscape.registry.sound.EnderscapeEntitySounds.*;
 
@@ -357,7 +360,7 @@ public class Drifter extends Animal {
     }
 
     @Override
-    protected void checkFallDamage(double d, boolean bl, BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean bl, BlockState state, BlockPos pos) {
     }
 
     @Override
@@ -366,7 +369,7 @@ public class Drifter extends Animal {
     }
 
     @Override
-    protected void jumpInLiquid(TagKey<Fluid> key) {
+    protected void jumpInLiquid(List<Holder<Fluid>> fluidTypes) {
         setDeltaMovement(getDeltaMovement().add(0.0, 0.1, 0.0));
     }
 

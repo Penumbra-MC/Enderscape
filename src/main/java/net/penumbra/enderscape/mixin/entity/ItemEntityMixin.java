@@ -41,18 +41,6 @@ public abstract class ItemEntityMixin extends Entity {
         super(type, world);
     }
 
-    // FAPI Fluid API doesn't have something for this?
-
-    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;isInWater()Z"))
-    private boolean Enderscape$isInVoidLachryma(boolean original) {
-        return original || getFluidHeight(EnderscapeFluidTags.VOID_LACHRYMA) > 0.0;
-    }
-
-    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getFluidHeight(Lnet/minecraft/tags/TagKey;)D", ordinal = 0))
-    private double Enderscape$getVoidLachrymaHeight(double original) {
-        return Math.max(original, getFluidHeight(EnderscapeFluidTags.VOID_LACHRYMA));
-    }
-
     @Inject(at = @At("HEAD"), method = "playerTouch", cancellable = true)
     private void Enderscape$playerTouch(Player player, CallbackInfo info) {
         if (!level().isClientSide()) {

@@ -2,7 +2,8 @@ package net.penumbra.enderscape.mixin.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.FillBottleDispenseBehavior;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -22,11 +23,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
-@Mixin(targets = "net/minecraft/core/dispenser/DispenseItemBehavior$9")
-public abstract class DispenseItemBehaviorMixin extends OptionalDispenseItemBehavior {
 
+@Mixin(FillBottleDispenseBehavior.class)
+public abstract class DispenseItemBehaviorMixin implements DispenseBehavior {
     @Shadow
-    protected abstract ItemStack takeLiquid(BlockSource source, ItemStack empty, ItemStack filled);
+    protected abstract DispenseResult takeLiquid(BlockSource source, ItemStack dispensed, ItemStack filledItemStack);
 
     @Unique
     private boolean tryExtractDriftJelly(Level level, BlockPos pos) {
@@ -47,13 +48,14 @@ public abstract class DispenseItemBehaviorMixin extends OptionalDispenseItemBeha
     }
 
     @Inject(at = @At("HEAD"), method = "execute", cancellable = true)
-    private void execute(BlockSource source, ItemStack stack, CallbackInfoReturnable<ItemStack> info) {
+    private void execute(BlockSource source, ItemStack stack, CallbackInfoReturnable<DispenseBehavior.DispenseResult> info) {
         Level level = source.level();
         BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
 
         if (!level.isClientSide()) {
-            setSuccess(tryExtractDriftJelly(level, pos));
-            if (isSuccess()) info.setReturnValue(takeLiquid(source, stack, new ItemStack(EnderscapeItems.DRIFT_JELLY_BOTTLE)));
+            if (tryExtractDriftJelly(level, pos)) {
+                info.setReturnValue(takeLiquid(source, stack, new ItemStack(EnderscapeItems.DRIFT_JELLY_BOTTLE)));
+            }
         }
     }
 }

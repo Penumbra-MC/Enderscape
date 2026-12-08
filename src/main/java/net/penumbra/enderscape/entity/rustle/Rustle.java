@@ -359,11 +359,6 @@ public class Rustle extends Animal implements Bucketable, Shearable, InventoryCa
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance instance) {
-        return !instance.is(MobEffects.POISON) && !instance.is(EnderscapeMobEffects.VOID_CORRUPTION) && super.canBeAffected(instance);
-    }
-
-    @Override
     protected void doPush(Entity entity) {
         super.doPush(entity);
 

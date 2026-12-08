@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.alluring_magnia.break",
+  "fall_sound": "enderscape:block.alluring_magnia.fall",
+  "hit_sound": "enderscape:block.alluring_magnia.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.alluring_magnia.place",
+  "step_sound": "enderscape:block.alluring_magnia.step"
+}

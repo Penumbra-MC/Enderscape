@@ -5,7 +5,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
@@ -51,15 +55,15 @@ public abstract class DeathScreenMixin extends Screen {
 
     @ModifyArg(
             method = "init",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button$Builder;bounds(IIII)Lnet/minecraft/client/gui/components/Button$Builder;", ordinal = 1),
-            index = 1
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/DeathScreen;addRenderableWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;", ordinal = 1),
+            index = 0
     )
-    private int moveTitleButton(int original) {
+    private GuiEventListener moveTitleButton(GuiEventListener widget) {
         if (EndHavenManager.promptHavenRespawnChoice(player)) {
-            return original + 24;
+            ((AbstractWidget) widget).setX(((AbstractWidget) widget).getX() + 24);
         }
 
-        return original;
+        return widget;
     }
 
     @WrapOperation(

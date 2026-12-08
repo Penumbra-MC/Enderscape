@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.drift_jelly.break",
+  "fall_sound": "enderscape:block.drift_jelly.fall",
+  "hit_sound": "enderscape:block.drift_jelly.hit",
+  "place_sound": "enderscape:block.drift_jelly.place",
+  "step_sound": "enderscape:block.drift_jelly.step"
+}

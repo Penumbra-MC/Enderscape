@@ -96,7 +96,7 @@ public class DashJumpManager {
             }
         }
 
-        return Mth.clamp(value, 0.0F, 1.0F);
+        return Math.clamp(value, 0.0F, 1.0F);
     }
 
     private static boolean shouldStopDashing(LivingEntity entity) {

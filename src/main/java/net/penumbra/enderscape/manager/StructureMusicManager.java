@@ -47,7 +47,7 @@ public class StructureMusicManager {
         if (level != null && player != null) {
             StructureStart start = level.structureManager().getStructureWithPieceAt(BlockPos.containing(player.position()), _ -> true);
 
-            if (start.isValid()) {
+            if (start != null) {
                 Identifier key = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(start.getStructure());
                 if (key != null) return key;
             }

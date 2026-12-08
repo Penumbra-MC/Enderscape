@@ -2,10 +2,10 @@ package net.penumbra.enderscape.registry.entity;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.penumbra.enderscape.Enderscape;
 
 import java.util.stream.Stream;
@@ -23,10 +23,8 @@ public class EnderscapePoi {
     }
 
     static {
-        PoiHelper.register(
-                DRIFTER_HOME.identifier(),
-                4,
-                8,
+        PoiTypes.register(
+                DRIFTER_HOME,
                 ImmutableList.of(
                                 RIPE_PURUBERRY_BLOCK,
                                 UNRIPE_PURUBERRY_BLOCK,
@@ -34,22 +32,24 @@ public class EnderscapePoi {
                         )
                         .stream()
                         .flatMap(block -> block.getStateDefinition().getPossibleStates().stream())
-                        .collect(ImmutableSet.toImmutableSet())
+                        .collect(ImmutableSet.toImmutableSet()),
+                4,
+                8
         );
 
 
 
-        PoiHelper.register(
-                RUSTLE_SLEEPING_SPOT.identifier(),
-                1,
-                8,
+        PoiTypes.register(
+                RUSTLE_SLEEPING_SPOT,
                 Stream.concat(Stream.of(
                                 VEILED_LEAF_PILE,
                                 MOSS_CARPET,
                                 PALE_MOSS_CARPET
                         ), CARPET.asList().stream())
                         .flatMap(block -> block.getStateDefinition().getPossibleStates().stream())
-                        .collect(ImmutableSet.toImmutableSet())
+                        .collect(ImmutableSet.toImmutableSet()),
+                1,
+                8
         );
     }
 }

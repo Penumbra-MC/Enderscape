@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.valueproviders.IntProvider;
@@ -40,7 +41,7 @@ public record GlowParticleOptions(
 
     public static StreamCodec<? super ByteBuf, GlowParticleOptions> streamCodec(ParticleType<GlowParticleOptions> type) {
         return StreamCodec.composite(
-                ByteBufCodecs.fromCodec(IntProviders.CODEC), options -> options.lifetime,
+                ByteBufCodecs.fromCodec(IntProviders.CODEC, NbtAccounter::uncompressedQuota), options -> options.lifetime,
                 ByteBufCodecs.FLOAT, options -> options.friction,
                 (lifetime, friction) -> new GlowParticleOptions(type, lifetime, friction)
         );

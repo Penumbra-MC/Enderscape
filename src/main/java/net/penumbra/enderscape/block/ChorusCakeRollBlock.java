@@ -114,7 +114,7 @@ public class ChorusCakeRollBlock extends Block {
     private static boolean teleportEntityRandomly(ServerLevel level, LivingEntity entity) {
         for (int i = 0; i < 16; i++) {
             double x = entity.getX() + (entity.getRandom().nextDouble() - 0.5) * 16;
-            double y = Mth.clamp(entity.getY() + (entity.getRandom().nextDouble() - 0.5) * 16, level.getMinY(), level.getMinY() + level.getLogicalHeight() - 1);
+            double y = Math.clamp(entity.getY() + (entity.getRandom().nextDouble() - 0.5) * 16, level.getMinY(), level.getMinY() + level.getLogicalHeight() - 1);
             double z = entity.getZ() + (entity.getRandom().nextDouble() - 0.5) * 16;
 
             if (entity.isPassenger()) entity.stopRiding();

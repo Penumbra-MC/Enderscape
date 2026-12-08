@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.blistered_magnia.break",
+  "fall_sound": "enderscape:block.blistered_magnia.fall",
+  "hit_sound": "enderscape:block.blistered_magnia.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.blistered_magnia.place",
+  "step_sound": "enderscape:block.blistered_magnia.step"
+}

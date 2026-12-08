@@ -4,8 +4,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
 import net.penumbra.enderscape.item.component.FueledTool;
@@ -64,10 +64,10 @@ public class FueledToolTooltip implements ClientTooltipComponent {
             int offsetY = (i == 0) ? -2 : 0;
             int spriteHeight = (i == 0) ? 10 : 6;
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FuelDisplay.segmentOf(tooltip.empty(), index), rx + (int) offset.x, y + offsetY + (int) offset.y, width, spriteHeight);
+            graphics.blitSprite(GuiPipeline.TEXTURED, FuelDisplay.segmentOf(tooltip.empty(), index), rx + (int) offset.x, y + offsetY + (int) offset.y, width, spriteHeight);
 
             if (isFueled) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, tooltip.fueled(), rx + ((i == 0) ? 9 : 0) + (int) offset.x, y + (int) offset.y, 11, 6);
+                graphics.blitSprite(GuiPipeline.TEXTURED, tooltip.fueled(), rx + ((i == 0) ? 9 : 0) + (int) offset.x, y + (int) offset.y, 11, 6);
             }
         }
     }

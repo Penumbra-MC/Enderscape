@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.puruberry_vine.break",
+  "fall_sound": "enderscape:block.puruberry_vine.fall",
+  "hit_sound": "enderscape:block.puruberry_vine.hit",
+  "pitch": 0.9,
+  "place_sound": "enderscape:block.puruberry_vine.place",
+  "step_sound": "enderscape:block.puruberry_vine.step"
+}

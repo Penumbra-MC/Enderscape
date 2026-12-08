@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.dry_end_growth.break",
+  "fall_sound": "enderscape:block.dry_end_growth.fall",
+  "hit_sound": "enderscape:block.dry_end_growth.hit",
+  "pitch": 1.15,
+  "place_sound": "enderscape:block.dry_end_growth.place",
+  "step_sound": "enderscape:block.dry_end_growth.step"
+}

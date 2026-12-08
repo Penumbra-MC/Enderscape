@@ -1,0 +1,9 @@
+{
+  "break_sound": "enderscape:block.dusk_purpur.break",
+  "fall_sound": "enderscape:block.dusk_purpur.fall",
+  "hit_sound": "enderscape:block.dusk_purpur.hit",
+  "pitch": 1.1,
+  "place_sound": "enderscape:block.dusk_purpur.place",
+  "step_sound": "enderscape:block.dusk_purpur.step",
+  "volume": 0.7
+}

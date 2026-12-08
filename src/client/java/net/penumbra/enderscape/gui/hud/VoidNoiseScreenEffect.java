@@ -4,7 +4,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -26,14 +26,14 @@ public class VoidNoiseScreenEffect extends EnderscapeHudElement {
     public Optional<VoidedLoopSoundInstance> soundInstance = Optional.empty();
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker tracker) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (minecraft.player == null || minecraft.gui.hud.isHidden() || minecraft.player.isSpectator() || alpha <= 0.0F) {
             return;
         }
         
         graphics.pose().pushMatrix();
 
-        float partialTicks = tracker.getGameTimeDeltaPartialTick(false);
+        float partialTicks = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         float lerpedAlpha = Mth.lerp(partialTicks, previousAlpha, alpha);
 
         /*
@@ -44,7 +44,7 @@ public class VoidNoiseScreenEffect extends EnderscapeHudElement {
         int color = ARGB.color(255, ARGB.linearLerp(lerpedAlpha, 0x000000, 0xFFFFFF));
 
         graphics.blit(
-                RenderPipelines.VIGNETTE,
+                GuiPipeline.VIGNETTE,
                 VOID_VIGNETTE_INVERTED,
                 0,
                 0,
@@ -65,7 +65,7 @@ public class VoidNoiseScreenEffect extends EnderscapeHudElement {
          */
 
         graphics.blitSprite(
-                RenderPipelines.VIGNETTE,
+                GuiPipeline.VIGNETTE,
                 VOID_NOISE_OVERLAY_INVERTED,
                 graphics.guiWidth(),
                 graphics.guiHeight(),
@@ -91,10 +91,10 @@ public class VoidNoiseScreenEffect extends EnderscapeHudElement {
         float voidTicksPercentage = VoidManager.hasVoidTicks(minecraft.player) ? VoidManager.getVoidTicksPercentage(minecraft.player) : 0.0F;
         float target = Math.min(stareTicksPercentage, 0.65F) + voidTicksPercentage;
 
-        float clampedTarget = Mth.clamp(target, 0.0F, 1.0F);
+        float clampedTarget = Math.clamp(target, 0.0F, 1.0F);
         float lerpedAlpha = Mth.lerp(0.5F, alpha, clampedTarget);
         
-        alpha = Mth.clamp(lerpedAlpha, 0.0F, 1.0F);
+        alpha = Math.clamp(lerpedAlpha, 0.0F, 1.0F);
 
         soundInstance.filter(minecraft.getSoundManager()::isActive).ifPresentOrElse(
                 (instance) -> instance.setTarget(target),

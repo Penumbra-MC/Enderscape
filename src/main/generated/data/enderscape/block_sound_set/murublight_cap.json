@@ -1,0 +1,9 @@
+{
+  "break_sound": "enderscape:block.murublight_cap.break",
+  "fall_sound": "enderscape:block.murublight_cap.fall",
+  "hit_sound": "enderscape:block.murublight_cap.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.murublight_cap.place",
+  "step_sound": "enderscape:block.murublight_cap.step",
+  "volume": 0.8
+}

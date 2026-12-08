@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.corrupt_growth.break",
+  "fall_sound": "enderscape:block.corrupt_growth.fall",
+  "hit_sound": "enderscape:block.corrupt_growth.hit",
+  "place_sound": "enderscape:block.corrupt_growth.place",
+  "step_sound": "enderscape:block.corrupt_growth.step",
+  "volume": 0.5
+}

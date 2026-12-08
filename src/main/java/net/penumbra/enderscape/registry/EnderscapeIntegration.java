@@ -11,13 +11,11 @@ import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.LandPathTypeRegistry;
-import net.fabricmc.fabric.api.registry.fluid.EntityFluidInteractionRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -41,8 +39,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.penumbra.enderscape.Enderscape;
-import net.penumbra.enderscape.block.dispenser.LodestoneTeleportationDispenserBehavior;
-import net.penumbra.enderscape.block.fluid.VoidLachrymaBehavior;
 import net.penumbra.enderscape.config.EnderscapeConfig;
 import net.penumbra.enderscape.entity.ai.EnderscapePathTypes;
 import net.penumbra.enderscape.manager.EndHavenManager;
@@ -76,12 +72,8 @@ public class EnderscapeIntegration {
     static {
         registerAliases();
         registerCompostableItems();
-        registerDispenserBehavior();
         registerFlammableBlocks();
         registerStrippableBlocks();
-
-        //noinspection UnstableApiUsage
-        EntityFluidInteractionRegistry.register(EnderscapeFluidTags.VOID_LACHRYMA, new VoidLachrymaBehavior());
 
         LandPathTypeRegistry.register(DRIFT_JELLY_BLOCK, (state, neighbor) -> PathType.DAMAGING);
         LandPathTypeRegistry.register(VOID_FIRE, (state, neighbor) -> EnderscapePathTypes.VOID_FIRE);
@@ -212,46 +204,6 @@ public class EnderscapeIntegration {
         DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
             modifyContext.modify(CHORUS_FRUIT, ctx -> ctx.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW)));
         });
-    }
-
-    private static void registerDispenserBehavior() {
-        DispenserBlock.registerBehavior(RUSTLE_BUCKET, new DefaultDispenseItemBehavior() {
-            private final DefaultDispenseItemBehavior defaultBehavior = new DefaultDispenseItemBehavior();
-
-            @Override
-            public ItemStack execute(BlockSource source, ItemStack stack) {
-                DispensibleContainerItem item = (DispensibleContainerItem) stack.getItem();
-                BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-                Level level = source.level();
-
-                if (item.emptyContents(null, level, pos, null)) {
-                    item.checkExtraContent(null, level, stack, pos);
-                    return consumeWithRemainder(source, stack, new ItemStack(Items.BUCKET));
-                } else {
-                    return defaultBehavior.dispense(source, stack);
-                }
-            }
-        });
-
-        DispenserBlock.registerBehavior(VOID_LACHRYMA_BUCKET, new DefaultDispenseItemBehavior() {
-            private final DefaultDispenseItemBehavior defaultBehavior = new DefaultDispenseItemBehavior();
-
-            @Override
-            public ItemStack execute(BlockSource source, ItemStack stack) {
-                DispensibleContainerItem item = (DispensibleContainerItem) stack.getItem();
-                BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-                Level level = source.level();
-
-                if (item.emptyContents(null, level, pos, null)) {
-                    item.checkExtraContent(null, level, stack, pos);
-                    return consumeWithRemainder(source, stack, new ItemStack(Items.BUCKET));
-                } else {
-                    return defaultBehavior.dispense(source, stack);
-                }
-            }
-        });
-
-        DispenserBlock.registerBehavior(MIRROR, new LodestoneTeleportationDispenserBehavior());
     }
 
     private static void registerFlammableBlocks() {

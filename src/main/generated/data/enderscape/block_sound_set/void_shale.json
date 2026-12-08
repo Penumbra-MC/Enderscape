@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.void_shale.break",
+  "fall_sound": "enderscape:block.void_shale.fall",
+  "hit_sound": "enderscape:block.void_shale.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.void_shale.place",
+  "step_sound": "enderscape:block.void_shale.step"
+}

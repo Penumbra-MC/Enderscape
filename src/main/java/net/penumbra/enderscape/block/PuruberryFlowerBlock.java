@@ -67,8 +67,8 @@ public class PuruberryFlowerBlock extends Block implements BonemealableBlock {
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         BlockState unripe = EnderscapeBlocks.UNRIPE_PURUBERRY_BLOCK.defaultBlockState();
         world.setBlock(pos, unripe, UPDATE_ALL);
-        SoundType group = unripe.getSoundType();
-        world.playSound(null, pos, group.getPlaceSound(), SoundSource.BLOCKS, (group.getVolume() + 1) / 2, group.getPitch() * 0.8F);
+        var group = unripe.getSounds(world);
+        group.placeSound().ifPresent(s -> world.playSound(null, pos, s, SoundSource.BLOCKS, (group.volume() + 1) / 2, group.pitch() * 0.8F));
         world.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
     }
 

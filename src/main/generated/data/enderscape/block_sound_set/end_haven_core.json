@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.end_haven_core.break",
+  "fall_sound": "enderscape:block.end_haven_core.fall",
+  "hit_sound": "enderscape:block.end_haven_core.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.end_haven_core.place",
+  "step_sound": "enderscape:block.end_haven_core.step"
+}

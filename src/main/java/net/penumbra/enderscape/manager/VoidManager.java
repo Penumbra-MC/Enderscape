@@ -1,7 +1,6 @@
 package net.penumbra.enderscape.manager;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import net.fabricmc.fabric.api.registry.fluid.EntityFluidExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -20,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.Vec3;
 import net.penumbra.enderscape.Enderscape;
+import net.penumbra.enderscape.references.EnderscapeFluidIds;
 import net.penumbra.enderscape.registry.block.EnderscapeBlocks;
 import net.penumbra.enderscape.registry.entity.EnderscapeDamageTypes;
 import net.penumbra.enderscape.registry.entity.EnderscapeMobEffects;
@@ -289,7 +289,7 @@ public class VoidManager {
             float nonVoided = maxHealth - getVoidedHealth(entity);
 
             if (health < nonVoided) {
-                entity.setHealth(Mth.clamp(health + damageTaken, 0.0F, maxHealth));
+                entity.setHealth(Math.clamp(health + damageTaken, 0.0F, maxHealth));
             }
         }
 
@@ -541,7 +541,7 @@ public class VoidManager {
      */
 
     public static boolean inVoidLachryma(Entity entity) {
-        return ((EntityFluidExtension) entity).isInFluid(EnderscapeFluidTags.VOID_LACHRYMA);
+        return entity.isInFluid(EnderscapeFluidIds.VOID_LACHRYMA);
     }
 
     private enum VoidDamageType {

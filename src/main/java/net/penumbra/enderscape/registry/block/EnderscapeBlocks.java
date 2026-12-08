@@ -13,6 +13,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,7 +44,6 @@ import static net.minecraft.world.level.block.Blocks.*;
 public class EnderscapeBlocks {
 
     public static final BlockSetType VEILED_BLOCK_SET = new BlockSetType(
-            "veiled",
             true,
             true,
             true,
@@ -60,7 +60,6 @@ public class EnderscapeBlocks {
     );
 
     public static final BlockSetType CELESTIAL_BLOCK_SET = new BlockSetType(
-            "celestial",
             true,
             true,
             true,
@@ -77,7 +76,6 @@ public class EnderscapeBlocks {
     );
 
     public static final BlockSetType MURUBLIGHT_BLOCK_SET = new BlockSetType(
-            "murublight",
             true,
             true,
             true,
@@ -93,14 +91,14 @@ public class EnderscapeBlocks {
             EnderscapeBlockSounds.MURUBLIGHT_BUTTON_CLICK_ON
     );
 
-    public static final BlockSetType POLISHED_END_STONE_BLOCK_SET = new BlockSetType("polished_end_stone", true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, SoundType.STONE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
-    public static final BlockSetType POLISHED_MIRESTONE_BLOCK_SET = new BlockSetType("polished_mirestone", true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, EnderscapeSoundTypes.MIRESTONE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
-    public static final BlockSetType POLISHED_VERADITE_BLOCK_SET = new BlockSetType("polished_veradite", true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, EnderscapeSoundTypes.VERADITE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
-    public static final BlockSetType POLISHED_KURODITE_BLOCK_SET = new BlockSetType("polished_kurodite", true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, EnderscapeSoundTypes.KURODITE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+    public static final BlockSetType POLISHED_END_STONE_BLOCK_SET = new BlockSetType(true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, BlockSoundSets.STONE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+    public static final BlockSetType POLISHED_MIRESTONE_BLOCK_SET = new BlockSetType(true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, EnderscapeSoundTypes.MIRESTONE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+    public static final BlockSetType POLISHED_VERADITE_BLOCK_SET = new BlockSetType( true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, EnderscapeSoundTypes.VERADITE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+    public static final BlockSetType POLISHED_KURODITE_BLOCK_SET = new BlockSetType(true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, EnderscapeSoundTypes.KURODITE, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
-    public static final WoodType VEILED_WOOD_TYPE = new WoodTypeBuilder().soundType(EnderscapeSoundTypes.VEILED_PLANKS).fenceGateCloseSound(EnderscapeBlockSounds.VEILED_FENCE_GATE_CLOSE).fenceGateOpenSound(EnderscapeBlockSounds.VEILED_FENCE_GATE_OPEN).hangingSignSoundType(EnderscapeSoundTypes.VEILED_HANGING_SIGN).register(Enderscape.id("veiled"), VEILED_BLOCK_SET);
-    public static final WoodType CELESTIAL_WOOD_TYPE = new WoodTypeBuilder().soundType(EnderscapeSoundTypes.CELESTIAL_PLANKS).fenceGateCloseSound(EnderscapeBlockSounds.CELESTIAL_FENCE_GATE_CLOSE).fenceGateOpenSound(EnderscapeBlockSounds.CELESTIAL_FENCE_GATE_OPEN).hangingSignSoundType(EnderscapeSoundTypes.CELESTIAL_HANGING_SIGN).register(Enderscape.id("celestial"), CELESTIAL_BLOCK_SET);
-    public static final WoodType MURUBLIGHT_WOOD_TYPE = new WoodTypeBuilder().soundType(EnderscapeSoundTypes.MURUBLIGHT_PLANKS).fenceGateCloseSound(EnderscapeBlockSounds.MURUBLIGHT_FENCE_GATE_CLOSE).fenceGateOpenSound(EnderscapeBlockSounds.MURUBLIGHT_FENCE_GATE_OPEN).hangingSignSoundType(EnderscapeSoundTypes.MURUBLIGHT_HANGING_SIGN).register(Enderscape.id("murublight"), MURUBLIGHT_BLOCK_SET);
+    public static final WoodType VEILED_WOOD_TYPE = new WoodTypeBuilder().blockSoundSet(EnderscapeSoundTypes.VEILED_PLANKS).fenceGateCloseSound(EnderscapeBlockSounds.VEILED_FENCE_GATE_CLOSE).fenceGateOpenSound(EnderscapeBlockSounds.VEILED_FENCE_GATE_OPEN).hangingSignBlockSoundSet(EnderscapeSoundTypes.VEILED_HANGING_SIGN).build(Enderscape.id("veiled"), VEILED_BLOCK_SET);
+    public static final WoodType CELESTIAL_WOOD_TYPE = new WoodTypeBuilder().blockSoundSet(EnderscapeSoundTypes.CELESTIAL_PLANKS).fenceGateCloseSound(EnderscapeBlockSounds.CELESTIAL_FENCE_GATE_CLOSE).fenceGateOpenSound(EnderscapeBlockSounds.CELESTIAL_FENCE_GATE_OPEN).hangingSignBlockSoundSet(EnderscapeSoundTypes.CELESTIAL_HANGING_SIGN).build(Enderscape.id("celestial"), CELESTIAL_BLOCK_SET);
+    public static final WoodType MURUBLIGHT_WOOD_TYPE = new WoodTypeBuilder().blockSoundSet(EnderscapeSoundTypes.MURUBLIGHT_PLANKS).fenceGateCloseSound(EnderscapeBlockSounds.MURUBLIGHT_FENCE_GATE_CLOSE).fenceGateOpenSound(EnderscapeBlockSounds.MURUBLIGHT_FENCE_GATE_OPEN).hangingSignBlockSoundSet(EnderscapeSoundTypes.MURUBLIGHT_HANGING_SIGN).build(Enderscape.id("murublight"), MURUBLIGHT_BLOCK_SET);
 
     public static final Block DRIFT_JELLY_BLOCK = registerWithItem(EnderscapeBlockItemIds.DRIFT_JELLY_BLOCK, DriftJellyBlock::new, Properties.of()
             .mapColor(MapColor.WARPED_WART_BLOCK)
@@ -126,7 +124,7 @@ public class EnderscapeBlocks {
     public static final Block END_STONE_SLAB = registerWithItem(EnderscapeBlockItemIds.END_STONE_SLAB, SlabBlock::new, Properties.ofLegacyCopy(END_STONE));
     public static final Block END_STONE_WALL = registerWithItem(EnderscapeBlockItemIds.END_STONE_WALL, WallBlock::new, Properties.ofLegacyCopy(END_STONE));
 
-    public static final Block POLISHED_END_STONE = registerWithItem(EnderscapeBlockItemIds.POLISHED_END_STONE, Block::new, Properties.ofLegacyCopy(END_STONE).sound(SoundType.STONE));
+    public static final Block POLISHED_END_STONE = registerWithItem(EnderscapeBlockItemIds.POLISHED_END_STONE, Block::new, Properties.ofLegacyCopy(END_STONE).sound(BlockSoundSets.STONE));
     public static final Block POLISHED_END_STONE_STAIRS = registerStair(EnderscapeBlockItemIds.POLISHED_END_STONE_STAIRS, POLISHED_END_STONE);
     public static final Block POLISHED_END_STONE_SLAB = registerWithItem(EnderscapeBlockItemIds.POLISHED_END_STONE_SLAB, SlabBlock::new, Properties.ofLegacyCopy(POLISHED_END_STONE));
     public static final Block POLISHED_END_STONE_WALL = registerWithItem(EnderscapeBlockItemIds.POLISHED_END_STONE_WALL, WallBlock::new, Properties.ofLegacyCopy(POLISHED_END_STONE));
@@ -135,19 +133,19 @@ public class EnderscapeBlocks {
             .mapColor(MapColor.SAND)
             .forceSolidOn()
             .instrument(NoteBlockInstrument.BASEDRUM)
-            .sound(SoundType.STONE)
+            .sound(BlockSoundSets.STONE)
             .requiresCorrectToolForDrops()
             .noCollision()
             .strength(0.5F)
             .pushReaction(PushReaction.POPPED)
     );
-    public static final Block CRACKED_END_STONE_BRICKS = registerWithItem(EnderscapeBlockItemIds.CRACKED_END_STONE_BRICKS, Block::new, Properties.ofLegacyCopy(END_STONE_BRICKS).sound(SoundType.STONE));
-    public static final Block OVERGROWN_END_STONE_BRICKS = registerWithItem(EnderscapeBlockItemIds.OVERGROWN_END_STONE_BRICKS, Block::new, Properties.ofLegacyCopy(END_STONE_BRICKS).sound(SoundType.STONE));
+    public static final Block CRACKED_END_STONE_BRICKS = registerWithItem(EnderscapeBlockItemIds.CRACKED_END_STONE_BRICKS, Block::new, Properties.ofLegacyCopy(END_STONE_BRICKS).sound(BlockSoundSets.STONE));
+    public static final Block OVERGROWN_END_STONE_BRICKS = registerWithItem(EnderscapeBlockItemIds.OVERGROWN_END_STONE_BRICKS, Block::new, Properties.ofLegacyCopy(END_STONE_BRICKS).sound(BlockSoundSets.STONE));
     public static final Block OVERGROWN_END_STONE_BRICK_STAIRS = registerStair(EnderscapeBlockItemIds.OVERGROWN_END_STONE_BRICK_STAIRS, OVERGROWN_END_STONE_BRICKS);
     public static final Block OVERGROWN_END_STONE_BRICK_SLAB = registerWithItem(EnderscapeBlockItemIds.OVERGROWN_END_STONE_BRICK_SLAB, SlabBlock::new, Properties.ofLegacyCopy(OVERGROWN_END_STONE_BRICKS));
     public static final Block OVERGROWN_END_STONE_BRICK_WALL = registerWithItem(EnderscapeBlockItemIds.OVERGROWN_END_STONE_BRICK_WALL, WallBlock::new, Properties.ofLegacyCopy(OVERGROWN_END_STONE_BRICKS));
 
-    public static final Block CHISELED_END_STONE = registerWithItem(EnderscapeBlockItemIds.CHISELED_END_STONE, Block::new, Properties.ofLegacyCopy(POLISHED_END_STONE).sound(SoundType.STONE));
+    public static final Block CHISELED_END_STONE = registerWithItem(EnderscapeBlockItemIds.CHISELED_END_STONE, Block::new, Properties.ofLegacyCopy(POLISHED_END_STONE).sound(BlockSoundSets.STONE));
 
     public static final Block MIRESTONE = registerWithItem(EnderscapeBlockItemIds.MIRESTONE, Block::new, Properties.of()
             .mapColor(MapColor.STONE)
@@ -374,7 +372,7 @@ public class EnderscapeBlocks {
     public static final Block SHADOLINE_CHAIN = registerWithItem(
             EnderscapeBlockItemIds.SHADOLINE_CHAIN,
             ChainBlock::new,
-            Properties.of().forceSolidOn().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.CHAIN).noOcclusion()
+            Properties.of().forceSolidOn().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.CHAIN).noOcclusion()
     );
 
     public static final Block VOID_LACHRYMA = register(EnderscapeBlockIds.VOID_LACHRYMA, properties -> new LiquidBlock(EnderscapeFluids.VOID_LACHRYMA, properties), Properties.of()
@@ -387,7 +385,7 @@ public class EnderscapeBlocks {
             .noLootTable()
             .liquid()
             .emissiveRendering(EnderscapeBlocks::always)
-            .sound(SoundType.EMPTY)
+            .noSound()
     );
 
     public static final Block VOID_LACHRYMA_CAULDRON = register(EnderscapeBlockIds.VOID_LACHRYMA_CAULDRON, VoidLachrymaCauldron::new, Properties.ofLegacyCopy(CAULDRON).lightLevel(statex -> 8));
@@ -407,7 +405,7 @@ public class EnderscapeBlocks {
             .instabreak()
             .emissiveRendering(EnderscapeBlocks::always)
             .lightLevel(state -> 8)
-            .sound(SoundType.WOOL)
+            .sound(BlockSoundSets.WOOL)
             .pushReaction(PushReaction.POPPED)
     );
 
@@ -415,7 +413,7 @@ public class EnderscapeBlocks {
             .noCollision()
             .instabreak()
             .lightLevel(state -> 8)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .pushReaction(PushReaction.POPPED)
     );
 
@@ -423,7 +421,7 @@ public class EnderscapeBlocks {
             .noCollision()
             .instabreak()
             .lightLevel(state -> 8)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .pushReaction(PushReaction.POPPED)
     );
 
@@ -431,7 +429,7 @@ public class EnderscapeBlocks {
             .mapColor(MapColor.TERRACOTTA_GREEN)
             .forceSolidOn()
             .strength(3.5F)
-            .sound(SoundType.LANTERN)
+            .sound(BlockSoundSets.LANTERN)
             .lightLevel(state -> 12)
             .noOcclusion()
             .pushReaction(PushReaction.POPPED)
@@ -441,7 +439,7 @@ public class EnderscapeBlocks {
             .mapColor(MapColor.PODZOL)
             .instrument(NoteBlockInstrument.BASS)
             .strength(2.0F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .lightLevel(litBlockEmission(8))
             .noOcclusion()
             .ignitedByLava()
@@ -645,7 +643,7 @@ public class EnderscapeBlocks {
 
     public static final Block VEILED_BUTTON = registerWithItem(EnderscapeBlockItemIds.VEILED_BUTTON, properties -> new ButtonBlock(VEILED_BLOCK_SET, 30, properties), buttonProperties());
 
-    public static final Block VEILED_SHELF = register(EnderscapeBlockItemIds.VEILED_SHELF.block(), ShelfBlock::new, Properties.of().mapColor(VEILED_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS).sound(SoundType.SHELF).ignitedByLava().strength(2.0F, 3.0F));
+    public static final Block VEILED_SHELF = register(EnderscapeBlockItemIds.VEILED_SHELF.block(), ShelfBlock::new, Properties.of().mapColor(VEILED_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.SHELF).ignitedByLava().strength(2.0F, 3.0F));
     public static final Block VEILED_SIGN = register(EnderscapeBlockItemIds.VEILED_SIGN.block(), properties -> new StandingSignBlock(VEILED_WOOD_TYPE, properties), Properties.of().mapColor(VEILED_PLANKS.defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1).ignitedByLava());
     public static final Block VEILED_WALL_SIGN = register(EnderscapeBlockIds.VEILED_WALL_SIGN, properties -> new WallSignBlock(VEILED_WOOD_TYPE, properties), wallVariant(VEILED_SIGN, true).mapColor(VEILED_PLANKS.defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1).ignitedByLava());
 
@@ -830,7 +828,7 @@ public class EnderscapeBlocks {
     );
 
     public static final Block CELESTIAL_BUTTON = registerWithItem(EnderscapeBlockItemIds.CELESTIAL_BUTTON, properties -> new ButtonBlock(CELESTIAL_BLOCK_SET, 30, properties), buttonProperties());
-    public static final Block CELESTIAL_SHELF = register(EnderscapeBlockItemIds.CELESTIAL_SHELF.block(), ShelfBlock::new, Properties.of().mapColor(CELESTIAL_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS).sound(SoundType.SHELF).ignitedByLava().strength(2.0F, 3.0F));
+    public static final Block CELESTIAL_SHELF = register(EnderscapeBlockItemIds.CELESTIAL_SHELF.block(), ShelfBlock::new, Properties.of().mapColor(CELESTIAL_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.SHELF).ignitedByLava().strength(2.0F, 3.0F));
     public static final Block CELESTIAL_SIGN = register(EnderscapeBlockItemIds.CELESTIAL_SIGN.block(), properties -> new StandingSignBlock(CELESTIAL_WOOD_TYPE, properties), Properties.of().mapColor(CELESTIAL_PLANKS.defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1).ignitedByLava());
     public static final Block CELESTIAL_WALL_SIGN = register(EnderscapeBlockIds.CELESTIAL_WALL_SIGN, properties -> new WallSignBlock(CELESTIAL_WOOD_TYPE, properties), wallVariant(CELESTIAL_SIGN, true).mapColor(CELESTIAL_PLANKS.defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1).ignitedByLava());
 
@@ -997,7 +995,7 @@ public class EnderscapeBlocks {
     );
 
     public static final Block MURUBLIGHT_BUTTON = registerWithItem(EnderscapeBlockItemIds.MURUBLIGHT_BUTTON, properties -> new ButtonBlock(MURUBLIGHT_BLOCK_SET, 30, properties), buttonProperties());
-    public static final Block MURUBLIGHT_SHELF = register(EnderscapeBlockItemIds.MURUBLIGHT_SHELF.block(), ShelfBlock::new, Properties.of().mapColor(MURUBLIGHT_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS).sound(SoundType.SHELF).ignitedByLava().strength(2.0F, 3.0F));
+    public static final Block MURUBLIGHT_SHELF = register(EnderscapeBlockItemIds.MURUBLIGHT_SHELF.block(), ShelfBlock::new, Properties.of().mapColor(MURUBLIGHT_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.SHELF).ignitedByLava().strength(2.0F, 3.0F));
     public static final Block MURUBLIGHT_SIGN = register(EnderscapeBlockItemIds.MURUBLIGHT_SIGN.block(), properties -> new StandingSignBlock(MURUBLIGHT_WOOD_TYPE, properties), Properties.of().mapColor(MURUBLIGHT_PLANKS.defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1).ignitedByLava());
     public static final Block MURUBLIGHT_WALL_SIGN = register(EnderscapeBlockIds.MURUBLIGHT_WALL_SIGN, properties -> new WallSignBlock(MURUBLIGHT_WOOD_TYPE, properties), wallVariant(MURUBLIGHT_SIGN, true).mapColor(MURUBLIGHT_PLANKS.defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1).ignitedByLava());
 

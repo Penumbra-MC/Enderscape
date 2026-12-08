@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.end_gateway.break",
+  "fall_sound": "enderscape:block.end_gateway.fall",
+  "hit_sound": "enderscape:block.end_gateway.hit",
+  "place_sound": "enderscape:block.end_gateway.place",
+  "step_sound": "enderscape:block.end_gateway.step"
+}

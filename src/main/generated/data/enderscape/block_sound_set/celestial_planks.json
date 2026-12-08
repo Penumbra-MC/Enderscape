@@ -1,0 +1,7 @@
+{
+  "break_sound": "enderscape:block.celestial_planks.break",
+  "fall_sound": "enderscape:block.celestial_planks.fall",
+  "hit_sound": "enderscape:block.celestial_planks.hit",
+  "place_sound": "enderscape:block.celestial_planks.place",
+  "step_sound": "enderscape:block.celestial_planks.step"
+}

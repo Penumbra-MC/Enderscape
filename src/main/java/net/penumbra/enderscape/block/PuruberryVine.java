@@ -13,7 +13,6 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -82,8 +81,9 @@ public class PuruberryVine extends AbstractVineBlock implements BonemealableBloc
                         world.setBlockAndUpdate(pos, state(state2, true, MAX_AGE));
                         BlockState cycleStage = EnderscapeBlocks.PURUBERRY_FLOWER.defaultBlockState();
                         world.setBlock(pos.below(), cycleStage, UPDATE_ALL);
-                        SoundType group = cycleStage.getSoundType();
-                        world.playSound(null, pos, group.getPlaceSound(), SoundSource.BLOCKS, (group.getVolume() + 1) / 2, group.getPitch() * 0.8F);
+                        var group = cycleStage.getSounds(world);
+                        BlockPos finalPos = pos;
+                        group.placeSound().ifPresent(s -> world.playSound(null, finalPos, s, SoundSource.BLOCKS, (group.volume() + 1) / 2, group.pitch() * 0.8F));
                         break; 
                     }
                 } else {

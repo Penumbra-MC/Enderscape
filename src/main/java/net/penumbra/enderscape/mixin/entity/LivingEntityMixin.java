@@ -211,7 +211,7 @@ public abstract class LivingEntityMixin extends Entity {
         original.call(instance, VoidManager.convertVoidDamage(instance, source, health));
     }
 
-    @ModifyArg(method = "setHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F"), index = 2)
+    @ModifyArg(method = "setHealth", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"), index = 2)
     public float Enderscape$setHealthLimit(float original) {
         return Math.max(1.0F, original - VoidManager.getVoidedHealth(entity));
     }
@@ -249,6 +249,13 @@ public abstract class LivingEntityMixin extends Entity {
     public void Enderscape$setInvulnerableToVoid(ServerLevel level, DamageSource source, CallbackInfoReturnable<Boolean> info) {
         if (is(EnderscapeEntityTags.VOID_IMMUNE) && source.is(EnderscapeDamageTypeTags.IS_VOID) && !source.is(EnderscapeDamageTypes.OUTER_VOID))
             info.setReturnValue(true);
+    }
+
+    @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
+    private void dontEffectVoidImmuneEntities(MobEffectInstance newEffect, CallbackInfoReturnable<Boolean> cir) {
+        if (newEffect.is(EnderscapeMobEffects.VOID_CORRUPTION) && this.is(EnderscapeEntityTags.VOID_IMMUNE)) {
+            cir.setReturnValue(false);
+        }
     }
 
     /*

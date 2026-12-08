@@ -16,8 +16,9 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.SkyRenderer;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -58,9 +59,9 @@ public class EnderscapeSkybox {
 
     private final Buffers buffers;
 
-    private final AbstractTexture skyTexture;
-    private final AbstractTexture nebulaTexture1;
-    private final AbstractTexture nebulaTexture2;
+    private final TextureHandle skyTexture;
+    private final TextureHandle nebulaTexture1;
+    private final TextureHandle nebulaTexture2;
 
     public void render(RenderPass pass, PoseStack pose, ClientLevel level, Camera camera, DeltaTracker tracker) {
         float partialTicks = tracker.getGameTimeDeltaPartialTick(false);
@@ -136,7 +137,7 @@ public class EnderscapeSkybox {
         if (voidDarknessOnsetRange <= 0.0F) {
             return color;
         } else {
-            float darkness = Mth.clamp((voidDarknessOnsetRange + level.getMinY() - (float) camera.position().y) / voidDarknessOnsetRange, 0.0F, 1.0F);
+            float darkness = Math.clamp((voidDarknessOnsetRange + level.getMinY() - (float) camera.position().y) / voidDarknessOnsetRange, 0.0F, 1.0F);
             return color.mul(1.0F - darkness, new Vector3f());
         }
     }
@@ -209,9 +210,9 @@ public class EnderscapeSkybox {
         GpuBuffer skyBuffer = buffer.getBuffer(buffers.sky().indexCount());
         IndexType type = buffer.type();
 
-        pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.END_SKY));
+        pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.END_SKY)), pass.activeSubpass()));
         pass.setUniform("DynamicTransforms", slice);
-        pass.setUniform("Sampler0", skyTexture.getTextureView(), skyTexture.getSampler());
+        pass.setUniform("Sampler0", skyTexture.textureView(), skyTexture.sampler());
         pass.setVertexBuffer(0, buffers.sky().buffer().slice());
         pass.setIndexBuffer(skyBuffer, type);
         pass.drawIndexed(buffers.sky().indexCount(), 1, 0, 0, 0);
@@ -291,7 +292,7 @@ public class EnderscapeSkybox {
         matrix.popMatrix();
     }
 
-    private void drawIndividualNebulae(RenderPass pass, BufferData data, Vector4f color, AbstractTexture texture) {
+    private void drawIndividualNebulae(RenderPass pass, BufferData data, Vector4f color, TextureHandle texture) {
         Matrix4fStack matrix = RenderSystem.getModelViewStack();
 
         GpuTextureView colorView = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView();
@@ -303,9 +304,9 @@ public class EnderscapeSkybox {
         GpuBuffer nebulaeBuffer = buffer.getBuffer(data.indexCount());
         IndexType type = buffer.type();
 
-        pass.setPipeline(RenderSystem.getCompiledPipeline(EnderscapeRenderPipelines.NEBULAE_PIPELINE));
+        pass.setPipeline(RenderSystem.getCompiledPipeline(EnderscapeRenderPipelines.NEBULAE_PIPELINE, pass.activeSubpass()));
         pass.setUniform("DynamicTransforms", slice);
-        pass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
+        pass.setUniform("Sampler0", texture.textureView(), texture.sampler());
         pass.setVertexBuffer(0, data.buffer().slice());
         pass.setIndexBuffer(nebulaeBuffer, type);
         pass.drawIndexed(data.indexCount(), 1, 0, 0, 0);
@@ -359,7 +360,7 @@ public class EnderscapeSkybox {
         GpuBuffer starBuffer = buffer.getBuffer(buffers.stars().indexCount());
         IndexType type = buffer.type();
 
-        pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.STARS));
+        pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.STARS)), pass.activeSubpass()));
         pass.setUniform("DynamicTransforms", slice);
         pass.setVertexBuffer(0, buffers.stars().buffer().slice());
         pass.setIndexBuffer(starBuffer, type);
@@ -368,7 +369,7 @@ public class EnderscapeSkybox {
         matrix.popMatrix();
     }
 
-    private AbstractTexture getTexture(TextureManager manager, Identifier location) {
+    private TextureHandle getTexture(TextureManager manager, Identifier location) {
         return manager.getTexture(location);
     }
 

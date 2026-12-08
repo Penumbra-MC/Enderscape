@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.puruberry_flower.break",
+  "fall_sound": "enderscape:block.puruberry_flower.fall",
+  "hit_sound": "enderscape:block.puruberry_flower.hit",
+  "pitch": 0.9,
+  "place_sound": "enderscape:block.puruberry_flower.place",
+  "step_sound": "enderscape:block.puruberry_flower.step"
+}

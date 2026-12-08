@@ -3,7 +3,7 @@ package net.penumbra.enderscape.manager;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.LivingEntity;
@@ -98,7 +98,7 @@ public class ClientsideVoidManager {
 
     private static void extractHeartOverlay(GuiGraphicsExtractor graphics, HeartOverlay overlay, Vector2i position, boolean half, boolean hardcore, boolean reversed) {
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 overlay.getSprite(half, hardcore, reversed),
                 position.x(),
                 position.y(),

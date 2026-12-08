@@ -31,7 +31,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
             float stunTicks = (float) entity.getAttachedOrElse(EnderscapeAttachments.STUN_TICKS, 0);
 
             if (stunDuration > 0.0F && !entity.isSpectator()) {
-                instance.setStunTicksPercentage(Mth.clamp(stunTicks / stunDuration, 0.0F, 1.0F));
+                instance.setStunTicksPercentage(Math.clamp(stunTicks / stunDuration, 0.0F, 1.0F));
             } else {
                 instance.setStunTicksPercentage(0.0F);
             }

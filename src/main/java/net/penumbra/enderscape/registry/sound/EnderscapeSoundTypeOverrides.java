@@ -1,7 +1,8 @@
 package net.penumbra.enderscape.registry.sound;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.penumbra.enderscape.config.EnderscapeConfig;
 import net.penumbra.enderscape.sound.SoundTypeOverride;
@@ -15,9 +16,9 @@ public class EnderscapeSoundTypeOverrides {
 
 	public static final List<SoundTypeOverride> SOUND_TYPE_OVERRIDES = new ArrayList<>();
 	private static final List<BlockState> IGNORED_STATES = new ArrayList<>();
-	private static final Map<BlockState, SoundType> SOUND_TYPE_CACHE = new IdentityHashMap<>();
+	private static final Map<BlockState, ResourceKey<BlockSoundSet>> SOUND_TYPE_CACHE = new IdentityHashMap<>();
 
-	public static Optional<SoundType> getSoundType(BlockState state) {
+	public static Optional<ResourceKey<BlockSoundSet>> getSoundType(BlockState state) {
 		if (IGNORED_STATES.contains(state)) return Optional.empty();
 
 		return Optional.ofNullable(SOUND_TYPE_CACHE.computeIfAbsent(state, s -> {
@@ -41,7 +42,7 @@ public class EnderscapeSoundTypeOverrides {
 	}
 
 	static {
-		Map<SoundType, Predicate<BlockState>> overrides = Map.of(
+		Map<ResourceKey<BlockSoundSet>, Predicate<BlockState>> overrides = Map.of(
 				EnderscapeSoundTypes.CHORUS_PLANT, (state) -> canApplyOverride(
 						state,
 						CONFIG.updateChorusSoundType,

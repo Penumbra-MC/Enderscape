@@ -102,14 +102,14 @@ public class BulbLanternBlock extends LanternBlock implements RandomlyPurifiesEn
         Vec3 center = Vec3.atCenterOf(pos);
 
         double maxOffset = 0.2;
-        double xo = Mth.clamp(random.nextGaussian() * maxOffset, -maxOffset, maxOffset);
-        double zo = Mth.clamp(random.nextGaussian() * maxOffset, -maxOffset, maxOffset);
+        double xo = Math.clamp(random.nextGaussian() * maxOffset, -maxOffset, maxOffset);
+        double zo = Math.clamp(random.nextGaussian() * maxOffset, -maxOffset, maxOffset);
 
         Vec3 position = center.add(xo, state.getValue(HANGING) ? -0.25 : -0.35, zo);
 
         double maxMovement = 0.05;
-        double xd = Mth.clamp(random.nextGaussian() * maxMovement, -maxMovement, maxMovement);
-        double zd = Mth.clamp(random.nextGaussian() * maxMovement, -maxMovement, maxMovement);
+        double xd = Math.clamp(random.nextGaussian() * maxMovement, -maxMovement, maxMovement);
+        double zd = Math.clamp(random.nextGaussian() * maxMovement, -maxMovement, maxMovement);
 
         level.addParticle(GlowParticleOptions.DEFAULT, position.x(), position.y(), position.z(), xd, 0, zd);
     }

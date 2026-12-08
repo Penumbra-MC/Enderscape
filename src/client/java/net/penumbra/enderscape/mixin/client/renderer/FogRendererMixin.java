@@ -14,6 +14,7 @@ import net.penumbra.enderscape.renderer.value.EndFlashParameters;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static net.penumbra.enderscape.renderer.level.EnderscapeSkybox.scaleWithoutOverflow;
@@ -29,12 +31,14 @@ import static net.penumbra.enderscape.renderer.level.EnderscapeSkybox.scaleWitho
 @Mixin(FogRenderer.class)
 public abstract class FogRendererMixin {
 
+    @Mutable
     @Shadow
     @Final
     private static List<FogEnvironment> FOG_ENVIRONMENTS;
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void Enderscape$addNewFogEnvironment(CallbackInfo info) {
+        FOG_ENVIRONMENTS = new ArrayList<>(FOG_ENVIRONMENTS);
         FOG_ENVIRONMENTS.addFirst(new VoidLachrymaFogEnvironment());
     }
 

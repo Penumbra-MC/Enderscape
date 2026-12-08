@@ -35,6 +35,7 @@ import net.penumbra.enderscape.block.EnderscapeBlockFamilies;
 import net.penumbra.enderscape.item.component.RubbleShieldVariant;
 import net.penumbra.enderscape.item.crafting.*;
 import net.penumbra.enderscape.item.crafting.value.RustleRecipeEffects;
+import net.penumbra.enderscape.references.EnderscapeItemIds;
 import net.penumbra.enderscape.registry.component.EnderscapeDataComponents;
 import net.penumbra.enderscape.registry.item.EnderscapeTrimPatterns;
 import net.penumbra.enderscape.registry.sound.EnderscapeEntitySounds;
@@ -59,15 +60,14 @@ public class EnderscapeRecipeProvider extends FabricRecipeProvider {
         super(output, future);
     }
 
-    public static Stream<VanillaRecipeProvider.TrimTemplate> smithingTrims() {
+    public static Stream<VanillaRecipeProvider.TrimTemplateIds> smithingTrims() {
         return Stream.of(
-                        Pair.of(STASIS_ARMOR_TRIM_SMITHING_TEMPLATE, EnderscapeTrimPatterns.STASIS)
+                        Pair.of(EnderscapeItemIds.STASIS_ARMOR_TRIM_SMITHING_TEMPLATE, EnderscapeTrimPatterns.STASIS)
                 )
                 .map(pair -> {
-                    Item item = pair.getFirst();
+                    var item = pair.getFirst();
                     ResourceKey<TrimPattern> pattern = pair.getSecond();
-                    ResourceKey<Recipe<?>> recipe = ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace(getItemName(item) + "_smithing_trim"));
-                    return new VanillaRecipeProvider.TrimTemplate(item, pattern, recipe);
+                    return new VanillaRecipeProvider.TrimTemplateIds(item, pattern);
                 });
     }
 
@@ -78,7 +78,10 @@ public class EnderscapeRecipeProvider extends FabricRecipeProvider {
             @Override
             public void buildRecipes() {
                 EnderscapeBlockFamilies.getAllFamilies().forEach((family) -> generateFamilyRecipes(family, FeatureFlagSet.of(FeatureFlags.VANILLA)));
-                smithingTrims().forEach(trimTemplate -> trimSmithing(trimTemplate.template(), trimTemplate.patternId(), trimTemplate.recipeId()));
+                smithingTrims().forEach(trimTemplate -> {
+                    ResourceKey<Recipe<?>> recipe = ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace(trimTemplate.pattern().identifier().getPath() + "_smithing_trim"));
+                    trimSmithing(trimTemplate.templateItem(), trimTemplate.pattern(), trimTemplate.recipe());
+                });
 
                 SuspiciousEffectHolder holder = SuspiciousEffectHolder.tryGet(BULB_FLOWER.asItem());
                 if (holder != null) suspiciousStew(BULB_FLOWER.asItem(), holder);

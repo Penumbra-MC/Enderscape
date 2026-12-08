@@ -39,7 +39,7 @@ public class NoiseBasedTintSource implements BlockTintSource {
     @Override
     public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
         double value = (simplexNoise.eval(pos.getX() * noisePositonScale, pos.getY() * noisePositonScale, pos.getZ() * noisePositonScale) * noiseHeightScale) - (noiseHeightScale);
-        double interpolated = Mth.clamp((value + colorInterpolation) / (colorInterpolation / 2), 0.0, 1.0);
+        double interpolated = Math.clamp((value + colorInterpolation) / (colorInterpolation / 2), 0.0, 1.0);
 
         return lerpColor(interpolated, color1, color2);
     }

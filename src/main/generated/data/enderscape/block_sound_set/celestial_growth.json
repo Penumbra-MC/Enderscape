@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.celestial_growth.break",
+  "fall_sound": "enderscape:block.celestial_growth.fall",
+  "hit_sound": "enderscape:block.celestial_growth.hit",
+  "place_sound": "enderscape:block.celestial_growth.place",
+  "step_sound": "enderscape:block.celestial_growth.step",
+  "volume": 0.5
+}

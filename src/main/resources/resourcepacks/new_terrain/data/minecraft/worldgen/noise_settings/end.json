@@ -37,15 +37,35 @@
       }
     },
     "depth": {
-      "type": "interpolated",
-      "cell_size_xz": 2,
-      "cell_size_y": 1,
+      "type": "upscale",
+      "x": {
+        "cell_size": 2,
+        "mode": "interpolate_linear"
+      },
+      "y": {
+        "cell_size": 1,
+        "mode": "interpolate_linear"
+      },
+      "z": {
+        "cell_size": 2,
+        "mode": "interpolate_linear"
+      },
       "input": "enderscape:depth"
     },
     "erosion": {
-      "type": "interpolated",
-      "cell_size_xz": 2,
-      "cell_size_y": 1,
+      "type": "upscale",
+      "x": {
+        "cell_size": 2,
+        "mode": "interpolate_linear"
+      },
+      "y": {
+        "cell_size": 1,
+        "mode": "interpolate_linear"
+      },
+      "z": {
+        "cell_size": 2,
+        "mode": "interpolate_linear"
+      },
       "input": "enderscape:center"
     },
     "final_density": "enderscape:final",
@@ -54,9 +74,19 @@
     "initial_density_without_jaggedness": 0.0,
     "lava": 0.0,
     "ridges": {
-      "type": "interpolated",
-      "cell_size_xz": 2,
-      "cell_size_y": 1,
+      "type": "upscale",
+      "x": {
+        "cell_size": 2,
+        "mode": "interpolate_linear"
+      },
+      "y": {
+        "cell_size": 1,
+        "mode": "interpolate_linear"
+      },
+      "z": {
+        "cell_size": 2,
+        "mode": "interpolate_linear"
+      },
       "input": "enderscape:weirdness"
     },
     "temperature": {

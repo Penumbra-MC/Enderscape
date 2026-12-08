@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.player.LocalPlayer;
@@ -21,7 +22,7 @@ import static net.penumbra.enderscape.registry.entity.EnderscapeAttachments.ATTA
 public class PlayerAttachmentsDebugEntry implements DebugScreenEntry {
 
     private static final Minecraft CLIENT = Minecraft.getInstance();
-    private static final Identifier GROUP = Enderscape.id("player_attachments");
+    private static final DebugGroup GROUP = DebugGroup.Builder.titled("Enderscape / Player Attachments").build();
 
     @Override
     public void display(DebugScreenDisplayer displayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk chunk) {

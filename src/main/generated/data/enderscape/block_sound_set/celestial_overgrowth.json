@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.celestial_overgrowth.break",
+  "fall_sound": "enderscape:block.celestial_overgrowth.fall",
+  "hit_sound": "enderscape:block.celestial_overgrowth.hit",
+  "pitch": 1.1,
+  "place_sound": "enderscape:block.celestial_overgrowth.place",
+  "step_sound": "enderscape:block.celestial_overgrowth.step"
+}

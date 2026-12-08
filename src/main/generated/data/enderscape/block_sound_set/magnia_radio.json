@@ -1,0 +1,8 @@
+{
+  "break_sound": "enderscape:block.magnia_radio.break",
+  "fall_sound": "enderscape:block.magnia_radio.fall",
+  "hit_sound": "enderscape:block.magnia_radio.hit",
+  "pitch": 1.2,
+  "place_sound": "enderscape:block.magnia_radio.place",
+  "step_sound": "enderscape:block.magnia_radio.step"
+}

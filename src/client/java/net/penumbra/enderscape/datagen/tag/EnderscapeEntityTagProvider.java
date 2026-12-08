@@ -43,6 +43,7 @@ public class EnderscapeEntityTagProvider extends FabricTagsProvider.EntityTypeTa
         tag(EntityTypeTags.ARTHROPOD).add(RUBBLEMITE);
         tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(DRIFTER);
         tag(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS).add(RUBBLEMITE, RUSTLE);
+        tag(EntityTypeTags.IMMUNE_TO_POISON).add(RUSTLE);
 
         tag(externalKey("supplementaries", "ash_blacklist")).addTag(VOID).add(SHULKER, DRIFTER);
     }
