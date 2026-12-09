@@ -30,7 +30,7 @@
 		{
 			"from": [0, 12, 8],
 			"to": [16, 17, 8],
-			"shade": false,
+			"shade_direction_override": "up",
 			"light_emission": 8,
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 14.5, 8]},
 			"faces": {

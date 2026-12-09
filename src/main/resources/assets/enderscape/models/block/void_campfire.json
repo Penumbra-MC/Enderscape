@@ -70,7 +70,7 @@
 		{
 			"from": [0.8, 1, 8],
 			"to": [15.2, 17, 8],
-			"shade": false,
+			"shade_direction_override": "up",
 			"light_emission": 15,
 			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8], "rescale": true},
 			"faces": {
@@ -81,7 +81,7 @@
 		{
 			"from": [8, 1, 0.8],
 			"to": [8, 17, 15.2],
-			"shade": false,
+			"shade_direction_override": "up",
 			"light_emission": 15,
 			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8], "rescale": true},
 			"faces": {

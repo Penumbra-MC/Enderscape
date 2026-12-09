@@ -39,17 +39,6 @@ public record RustleClientRecipeType() implements ReliableClientRecipeType {
     }
 
     @Override
-    public int getSlotCount() {
-        return 2;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 11, 8);
-        slotDefinition.addItemSlot(1, 69, 8);
-    }
-
-    @Override
     public Identifier getId() {
         return IDENTIFIER;
     }

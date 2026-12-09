@@ -60,7 +60,7 @@ public abstract class DeathScreenMixin extends Screen {
     )
     private GuiEventListener moveTitleButton(GuiEventListener widget) {
         if (EndHavenManager.promptHavenRespawnChoice(player)) {
-            ((AbstractWidget) widget).setX(((AbstractWidget) widget).getX() + 24);
+            ((AbstractWidget) widget).setY(((AbstractWidget) widget).getY() + 24);
         }
 
         return widget;

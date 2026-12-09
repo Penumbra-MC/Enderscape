@@ -16,7 +16,7 @@
         },
         {   "from": [ 5, 0, 0 ],
             "to": [ 11, 14, 8 ],
-			"shade": false,
+			"shade_direction_override": "up",
 			"light_emission": 2,
             "faces": {
                 "down":  { "texture": "#wall_emissive", "cullface": "down" },

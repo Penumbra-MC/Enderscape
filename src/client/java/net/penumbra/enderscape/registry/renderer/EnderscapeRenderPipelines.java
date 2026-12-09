@@ -36,15 +36,18 @@ public class EnderscapeRenderPipelines {
             RenderPassLayouts.COLOR_ONLY
     );
 
-    public static final GuiPipeline ALPHA_BASED_OVERLAY = GuiPipeline.of(() -> RenderPipelines.precompiled(
+    public static final GuiPipeline ALPHA_BASED_OVERLAY = GuiPipeline.of(() -> RenderPipelines.dynamicPipeline(null, "enderscape/alpha_based_overlay", _ ->
             RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
                     .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                     .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                    .withVertexShader("core/position_tex_color")
+                    .withFragmentShader("core/position_tex_color")
+                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+                    .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
                     .withLocation(Enderscape.id("pipeline/alpha_based_overlay"))
                     .withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.SRC_ALPHA, BlendFactor.ONE_MINUS_CONSTANT_ALPHA)))
-                    .build(),
-            RenderPassLayouts.COLOR_ONLY
+                    .build()
     ));
     public static final RenderPipeline NEBULAE_PIPELINE = RenderPipelines.precompiled(
             RenderPipeline.builder()
